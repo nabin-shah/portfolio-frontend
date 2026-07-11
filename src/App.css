@@ -1,0 +1,22 @@
+/* ───────────────────────────────────────────────
+   App Layout — Shell structure
+   ─────────────────────────────────────────────── */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Main ───────────────────────────────────── */
+
+.app__main {
+  flex: 1;
+  padding-top: 4.5rem; /* offset for the fixed floating navbar */
+}
+
+.app__divider {
+  max-width: 1100px;
+  margin: 1rem auto;
+  width: 100%;
+}

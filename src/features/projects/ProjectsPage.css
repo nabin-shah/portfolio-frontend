@@ -1,0 +1,148 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ProjectsPage — Standalone archive with search
+   ═══════════════════════════════════════════════════════════════════ */
+
+.projects-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+
+.projects-page__header {
+  margin-bottom: 2rem;
+}
+
+.projects-page__title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.projects-page__subtitle {
+  font-size: 1rem;
+  color: var(--text-tertiary);
+  max-width: 560px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Sticky Search Bar ─────────────────────────────────────────── */
+
+.projects-page__search-wrap {
+  position: sticky;
+  top: 4rem;
+  z-index: 50;
+  padding: 0.75rem 0;
+  margin-bottom: 2rem;
+}
+
+.projects-page__search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.projects-page__search:focus-within {
+  border-color: rgba(41, 151, 255, 0.4);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3),
+    0 0 0 3px rgba(41, 151, 255, 0.08);
+}
+
+.projects-page__search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.projects-page__search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.projects-page__search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.projects-page__search-clear {
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.projects-page__search-clear:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.projects-page__result-count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 0.5rem 0 0 0.5rem;
+}
+
+/* ── Grid ──────────────────────────────────────────────────────── */
+
+.projects-page__grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .projects-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-page__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── States ────────────────────────────────────────────────────── */
+
+.projects-page__error {
+  text-align: center;
+  padding: 3rem;
+  color: var(--accent-pink);
+  background: rgba(255, 55, 95, 0.04);
+  border: 1px solid rgba(255, 55, 95, 0.1);
+  border-radius: var(--radius-lg);
+  font-size: 0.9rem;
+}
+
+.projects-page__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 3rem 0;
+}

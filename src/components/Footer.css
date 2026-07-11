@@ -1,0 +1,43 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Footer — Sleek site-wide footer
+   ═══════════════════════════════════════════════════════════════════ */
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 3rem 1.5rem;
+}
+
+.footer__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer__credit {
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.footer__tech {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.footer__author {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.footer__copy {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin: 0;
+}

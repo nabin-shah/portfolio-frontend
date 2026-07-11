@@ -1,0 +1,185 @@
+/* ───────────────────────────────────────────────
+   ContactForm — Apple-inspired cinematic dark
+   ─────────────────────────────────────────────── */
+
+.contact-section {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.contact-section__heading {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.contact-section__subtext {
+  color: var(--text-tertiary);
+  font-size: 1rem;
+  margin: 0 0 2.5rem;
+  font-weight: 400;
+}
+
+/* ── Form layout ────────────────────────────── */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact-form__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+}
+
+/* ── Inputs ─────────────────────────────────── */
+
+.contact-form__input {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+  outline: none;
+}
+
+.contact-form__input::placeholder {
+  color: var(--text-muted);
+}
+
+.contact-form__input:focus {
+  border-color: rgba(41, 151, 255, 0.4);
+  box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.08);
+}
+
+.contact-form__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contact-form__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ── Validation errors ──────────────────────── */
+
+.contact-form__group--error .contact-form__input {
+  border-color: rgba(255, 55, 95, 0.4);
+}
+
+.contact-form__group--error .contact-form__input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 55, 95, 0.08);
+}
+
+.contact-form__error {
+  font-size: 0.76rem;
+  color: var(--accent-pink);
+}
+
+/* ── Submit button ──────────────────────────── */
+
+.contact-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #ffffff;
+  background: var(--accent-blue);
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out),
+    filter var(--duration-fast) var(--ease-out);
+}
+
+.contact-form__submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(41, 151, 255, 0.3);
+  filter: brightness(1.1);
+}
+
+.contact-form__submit:active:not(:disabled) {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Loading spinner ────────────────────────── */
+
+.contact-form__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Feedback banner ────────────────────────── */
+
+.contact-form__feedback {
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: slideUp 0.35s var(--ease-out);
+}
+
+.contact-form__feedback--success {
+  background: rgba(48, 209, 88, 0.06);
+  border: 1px solid rgba(48, 209, 88, 0.15);
+  color: var(--accent-green);
+}
+
+.contact-form__feedback--error {
+  background: rgba(255, 55, 95, 0.06);
+  border: 1px solid rgba(255, 55, 95, 0.15);
+  color: var(--accent-pink);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

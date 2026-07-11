@@ -1,0 +1,129 @@
+/* ───────────────────────────────────────────────
+   ProjectList — Section & grid styles
+   Apple-inspired cinematic dark theme
+   ─────────────────────────────────────────────── */
+
+.project-list {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.project-list__heading {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.project-list__subtext {
+  color: var(--text-tertiary);
+  font-size: 1rem;
+  margin: 0 0 2.5rem;
+  font-weight: 400;
+}
+
+/* Responsive grid — 1 → 2 → 3 columns */
+.project-list__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .project-list__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-list__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ── Loading skeleton ───────────────────────── */
+
+.project-card--skeleton {
+  pointer-events: none;
+  min-height: 220px;
+}
+
+.skeleton-line {
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite ease-in-out;
+}
+
+.skeleton-line--title {
+  height: 1.1rem;
+  width: 60%;
+}
+
+.skeleton-line--text {
+  height: 0.75rem;
+  width: 90%;
+}
+
+.skeleton-line--short {
+  width: 55%;
+}
+
+.skeleton-line--tags {
+  height: 0.75rem;
+  width: 40%;
+  margin-top: 0.5rem;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ── Error state ────────────────────────────── */
+
+.project-list__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--accent-pink);
+  background: rgba(255, 55, 95, 0.04);
+  border: 1px solid rgba(255, 55, 95, 0.1);
+  border-radius: var(--radius-lg);
+}
+
+.project-list__error-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.project-list__error-detail {
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+/* ── Empty state ────────────────────────────── */
+
+.project-list__empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 3rem 0;
+}
