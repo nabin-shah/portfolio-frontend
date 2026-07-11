@@ -57,6 +57,8 @@ function Hero() {
 
           {/* Headline */}
           <motion.h1 className="hero__headline" variants={itemVariants}>
+            I'm Nabin,
+            <br />
             Full-Stack Java Developer
             <br />
             <span className="hero__headline-accent">& Systems Engineer.</span>
@@ -80,6 +82,14 @@ function Hero() {
               <span>Get in Touch</span>
             </Link>
           </motion.div>
+
+          {/* Photography Teaser */}
+          <motion.p className="hero__photography-teaser" variants={itemVariants}>
+            Beyond the screen, I am a passionate hobbyist photographer. <br />
+            <Link to="/photography" className="hero__photography-link">
+              Explore my visual gallery ↗
+            </Link>
+          </motion.p>
         </motion.div>
 
         {/* ── Right Column: Avatar Product Showcase ── */}

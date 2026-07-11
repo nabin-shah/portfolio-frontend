@@ -183,6 +183,14 @@
 | 3   | `src/features/home/CertificateSection.css` — Styled cards with verification buttons and glowing borders | ✅ Done |
 | 4   | `src/App.jsx` — Inserted `<CertificateSection />` into the homepage layout        | ✅ Done |
 
+## Task 10: Technical Arsenal Component
+
+| #   | Task                                                                              | Status |
+| --- | --------------------------------------------------------------------------------- | ------ |
+| 1   | `src/features/home/TechnicalSkills.jsx` — Created high-end glassmorphic skills grid | ✅ Done |
+| 2   | `src/features/home/TechnicalSkills.css` — Styled 3-column layout with glowing bullets | ✅ Done |
+| 3   | `src/App.jsx` — Removed `ContactForm` from landing page and injected `TechnicalSkills` | ✅ Done |
+
 ---
 
 ## Upcoming Tasks

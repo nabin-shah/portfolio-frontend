@@ -198,6 +198,27 @@
   transform: translateY(-1px);
 }
 
+/* ── Photography Teaser ────────────────────────────────────────── */
+
+.hero__photography-teaser {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.hero__photography-link {
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 500;
+  transition: filter var(--duration-fast) var(--ease-out);
+}
+
+.hero__photography-link:hover {
+  filter: brightness(1.2);
+  text-decoration: underline;
+}
+
 /* ── Right Column: Avatar Product Showcase ─────────────────────── */
 
 .hero__visual {

@@ -7,6 +7,7 @@ import ExperienceSection from './features/home/ExperienceSection';
 import BentoGrid from './features/home/BentoGrid';
 import FeaturedProjects from './features/home/FeaturedProjects';
 import CertificateSection from './features/home/CertificateSection';
+import TechnicalSkills from './features/home/TechnicalSkills';
 import ContactForm from './features/contact/ContactForm';
 import ProjectsPage from './features/projects/ProjectsPage';
 import ContactPage from './features/contact/ContactPage';
@@ -48,9 +49,7 @@ function App() {
                 <hr className="divider app__divider" />
                 <CertificateSection />
                 <hr className="divider app__divider" />
-                <section id="contact">
-                  <ContactForm />
-                </section>
+                <TechnicalSkills />
               </>
             }
           />

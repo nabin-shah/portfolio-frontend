@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════════════════════════
+   TechnicalSkills — Glassmorphic 3-column skills grid
+   ═══════════════════════════════════════════════════════════════════ */
+
+.tech-skills {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+
+.tech-skills__header { margin-bottom: 3.5rem; }
+
+.tech-skills__eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-blue);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: rgba(41, 151, 255, 0.08);
+  border: 1px solid rgba(41, 151, 255, 0.15);
+  margin-bottom: 1rem;
+}
+
+.tech-skills__heading {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0 0 0.8rem;
+}
+
+.tech-skills__subheading {
+  font-size: 1.1rem;
+  color: var(--text-tertiary);
+  max-width: 600px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Grid ──────────────────────────────────────────────────────── */
+
+.tech-skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .tech-skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .tech-skills__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Card Base ─────────────────────────────────────────────────── */
+
+.tech-skills__card {
+  position: relative;
+  overflow: hidden;
+  padding: 2.5rem 2rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  transition: all var(--duration-normal) var(--ease-out);
+}
+
+.tech-skills__card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Glows ─────────────────────────────────────────────────────── */
+
+.tech-skills__card--blue:hover {
+  border-color: rgba(41, 151, 255, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(41, 151, 255, 0.08) inset;
+}
+.tech-skills__icon-wrap--blue {
+  background: rgba(41, 151, 255, 0.08);
+  color: var(--accent-blue);
+  border: 1px solid rgba(41, 151, 255, 0.12);
+}
+
+.tech-skills__card--green:hover {
+  border-color: rgba(48, 209, 88, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(48, 209, 88, 0.08) inset;
+}
+.tech-skills__icon-wrap--green {
+  background: rgba(48, 209, 88, 0.08);
+  color: var(--accent-green);
+  border: 1px solid rgba(48, 209, 88, 0.12);
+}
+
+.tech-skills__card--purple:hover {
+  border-color: rgba(191, 90, 242, 0.25);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(191, 90, 242, 0.08) inset;
+}
+.tech-skills__icon-wrap--purple {
+  background: rgba(191, 90, 242, 0.08);
+  color: var(--accent-purple);
+  border: 1px solid rgba(191, 90, 242, 0.12);
+}
+
+/* ── Icon & Titles ─────────────────────────────────────────────── */
+
+.tech-skills__icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.tech-skills__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.tech-skills__desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ── Skills List ───────────────────────────────────────────────── */
+
+.tech-skills__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tech-skills__list-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.tech-skills__bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tech-skills__bullet--blue { background: var(--accent-blue); }
+.tech-skills__bullet--green { background: var(--accent-green); }
+.tech-skills__bullet--purple { background: var(--accent-purple); }
+
+/* ── Footer Link ───────────────────────────────────────────────── */
+
+.tech-skills__footer {
+  margin-top: 3.5rem;
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.tech-skills__footer-text {
+  font-size: 0.95rem;
+  color: var(--text-tertiary);
+}
+
+.tech-skills__link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  transition: color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.tech-skills__link:hover {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+}
