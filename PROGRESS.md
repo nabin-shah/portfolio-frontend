@@ -153,6 +153,38 @@
 
 ---
 
+## Task 7: Homepage Refinements & Photography Gallery
+
+| #   | Task                                                                              | Status |
+| --- | --------------------------------------------------------------------------------- | ------ |
+| 1   | `src/App.jsx` — Reordered homepage: Hero → TechStackTicker → Experience → BentoGrid → FeaturedProjects → ContactForm | ✅ Done |
+| 2   | `src/features/home/TechStackTicker.jsx` — Infinite scrolling marquee with `framer-motion` | ✅ Done |
+| 3   | `src/features/home/BentoGrid.jsx` — Refactored to Vertical Timeline format matching ExperienceSection | ✅ Done |
+| 4   | `src/features/home/BentoGrid.jsx` — Split Academic cards (Hochschule Rhein-Waal & Ferris State University) | ✅ Done |
+| 5   | `src/features/home/FeaturedProjects.jsx` — Highlighted flagship bare-metal project with cyan border | ✅ Done |
+| 6   | `src/features/photography/PhotographyPage.jsx` — Responsive CSS Masonry gallery implementation | ✅ Done |
+
+## Task 8: Recruiter-Optimized Content Updates
+
+| #   | Task                                                                              | Status |
+| --- | --------------------------------------------------------------------------------- | ------ |
+| 1   | `src/services/api.js` — Updated `SEED_PROJECTS` with bullet points and new flagship server project | ✅ Done |
+| 2   | `src/features/projects/ProjectCard.jsx` — Refactored to render `bulletPoints` as `<ul>` list | ✅ Done |
+| 3   | `src/features/home/FeaturedProjects.jsx` — Refactored to render `bulletPoints` as `<ul>` list | ✅ Done |
+| 4   | `src/features/home/ExperienceSection.jsx` — Split roles (Thesis & Intern) and reordered chronologically | ✅ Done |
+| 5   | `src/features/home/ExperienceSection.css` — Added emerald/green glow for Intern role card | ✅ Done |
+
+## Task 9: Industry Certifications Section
+
+| #   | Task                                                                              | Status |
+| --- | --------------------------------------------------------------------------------- | ------ |
+| 1   | `src/features/home/BentoGrid.jsx` — Removed duplicate certification badges        | ✅ Done |
+| 2   | `src/features/home/CertificateSection.jsx` — Created 3-column verification grid   | ✅ Done |
+| 3   | `src/features/home/CertificateSection.css` — Styled cards with verification buttons and glowing borders | ✅ Done |
+| 4   | `src/App.jsx` — Inserted `<CertificateSection />` into the homepage layout        | ✅ Done |
+
+---
+
 ## Upcoming Tasks
 
 _Awaiting next instructions from the user._

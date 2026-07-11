@@ -1,0 +1,195 @@
+/* ═══════════════════════════════════════════════════════════════════
+   PhotographyPage — Visual Gallery Layout
+   ═══════════════════════════════════════════════════════════════════ */
+
+.photography {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+
+.photography__header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.photography__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.photography__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.photography__subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-tertiary);
+  margin: 0;
+}
+
+/* ── Masonry Gallery ───────────────────────────────────────────── */
+
+.photography__gallery {
+  /* Using CSS columns for a masonry effect without external libraries */
+  column-count: 3;
+  column-gap: 1.5rem;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .photography__gallery {
+    column-count: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .photography__gallery {
+    column-count: 1;
+  }
+}
+
+/* ── Image Card ────────────────────────────────────────────────── */
+
+.photography__card {
+  break-inside: avoid; /* Prevents card from breaking across columns */
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: translateZ(0); /* Hardware acceleration */
+}
+
+.photography__image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: auto;
+  display: flex;
+  min-height: 200px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.photography__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Fallback state when image is missing */
+.photography__placeholder-fallback {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.01),
+    rgba(255, 255, 255, 0.01) 10px,
+    rgba(255, 255, 255, 0.03) 10px,
+    rgba(255, 255, 255, 0.03) 20px
+  );
+}
+
+.photography__placeholder-icon {
+  opacity: 0.5;
+}
+
+/* ── Overlay ───────────────────────────────────────────────────── */
+
+.photography__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2) 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  transition: opacity var(--duration-normal) var(--ease-out);
+  pointer-events: none;
+}
+
+.photography__card:hover .photography__overlay {
+  opacity: 1;
+}
+
+.photography__expand {
+  align-self: flex-end;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  padding: 0.5rem;
+  border-radius: 50%;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.9);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.photography__card:hover .photography__expand {
+  transform: scale(1);
+}
+
+.photography__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  color: var(--text-primary);
+  transform: translateY(10px);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.photography__card:hover .photography__meta {
+  transform: translateY(0);
+}
+
+.photography__location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.photography__date {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+}

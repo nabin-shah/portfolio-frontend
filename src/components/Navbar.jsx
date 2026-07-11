@@ -1,6 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Briefcase, Mail, LayoutDashboard } from 'lucide-react';
+import { Briefcase, Mail, LayoutDashboard, Camera } from 'lucide-react';
 import './Navbar.css';
 
 /**
@@ -14,6 +14,7 @@ import './Navbar.css';
 const NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: LayoutDashboard },
   { to: '/projects', label: 'All Projects', icon: Briefcase },
+  { to: '/photography', label: 'Photography', icon: Camera },
   { to: '/contact', label: 'Contact', icon: Mail },
 ];
 

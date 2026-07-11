@@ -119,6 +119,12 @@
   box-shadow: 0 0 16px rgba(191, 90, 242, 0.2);
 }
 
+.experience__dot--green {
+  background: rgba(48, 209, 88, 0.15);
+  border: 2px solid rgba(48, 209, 88, 0.4);
+  box-shadow: 0 0 16px rgba(48, 209, 88, 0.2);
+}
+
 /* Inner ping dot */
 .experience__dot-ping {
   width: 6px;
@@ -133,6 +139,10 @@
 
 .experience__dot--purple .experience__dot-ping {
   background: var(--accent-purple);
+}
+
+.experience__dot--green .experience__dot-ping {
+  background: var(--accent-green);
 }
 
 /* ── Card Body ─────────────────────────────────────────────────── */
@@ -181,6 +191,12 @@
   background: rgba(191, 90, 242, 0.08);
   color: var(--accent-purple);
   border: 1px solid rgba(191, 90, 242, 0.12);
+}
+
+.experience__icon-wrap--green {
+  background: rgba(48, 209, 88, 0.08);
+  color: var(--accent-green);
+  border: 1px solid rgba(48, 209, 88, 0.12);
 }
 
 /* ── Meta ──────────────────────────────────────────────────────── */

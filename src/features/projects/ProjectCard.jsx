@@ -4,12 +4,12 @@ import './ProjectCard.css';
  * ProjectCard — Presentational component for a single project.
  *
  * Expects a `project` prop with the shape:
- *   { id, title, description, techStack, githubUrl, liveDemoUrl }
+ *   { id, title, bulletPoints, techStack, githubUrl, liveDemoUrl }
  *
  * techStack can be a comma-separated string or an array; both are handled.
  */
 function ProjectCard({ project }) {
-  const { title, description, techStack, githubUrl, liveDemoUrl } = project;
+  const { title, bulletPoints, techStack, githubUrl, liveDemoUrl } = project;
 
   // Normalize techStack into an array of trimmed, non-empty strings
   const tags = Array.isArray(techStack)
@@ -19,6 +19,9 @@ function ProjectCard({ project }) {
         .map((tag) => tag.trim())
         .filter(Boolean);
 
+  // Normalize bullet points
+  const bullets = Array.isArray(bulletPoints) ? bulletPoints : [];
+
   return (
     <article className="project-card">
       {/* Decorative accent line */}
@@ -26,7 +29,15 @@ function ProjectCard({ project }) {
 
       <h3 className="project-card__title">{title}</h3>
 
-      <p className="project-card__description">{description}</p>
+      {bullets.length > 0 && (
+        <ul className="project-card__bullets">
+          {bullets.map((bullet, idx) => (
+            <li key={idx} className="project-card__bullet">
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      )}
 
       {tags.length > 0 && (
         <ul className="project-card__tags" aria-label="Tech stack">

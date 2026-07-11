@@ -18,39 +18,62 @@ const API_BASE_URL = 'http://localhost:8080/api';
 const SEED_PROJECTS = [
   {
     id: 1,
-    title: 'Multiplayer Typing Race Game',
-    description:
-      'A multithreaded command-line typing game supporting real-time concurrent user sessions and persistent SQL score tracking with strict thread synchronization.',
+    title: 'Self-Hosted Full-Stack Portfolio & Linux Server',
+    bulletPoints: [
+      'Engineered a decoupled full-stack web application utilizing Java Spring Boot 3 REST APIs and a responsive React 19 interface.',
+      'Provisioned and deployed a bare-metal Linux server (Lenovo ThinkCentre M720q) running a persistent PostgreSQL database.',
+      'Configured Cloudflare Tunnels to securely route public domain traffic to the local application without opening router firewall ports or exposing local IPs.'
+    ],
+    techStack: 'Java 17, Spring Boot 3, React 19, PostgreSQL, Cloudflare Tunnels, Bare-Metal Linux, Vite',
+    githubUrl: 'https://github.com/mrshah/portfolio',
+    liveDemoUrl: '/',
+  },
+  {
+    id: 2,
+    title: 'Multiplayer Typing Race Game with Score Tracking',
+    bulletPoints: [
+      'Built a multithreaded command-line typing game in Java utilizing Socket programming for real-time concurrent client sessions [source: 1].',
+      'Implemented strict thread synchronization mechanisms across shared server resources to ensure data consistency and smooth gameplay [source: 1].',
+      'Architected persistent player score tracking and user authentication backed by a relational database via JDBC [source: 1].'
+    ],
     techStack: 'Java, Multithreading, Socket Programming, JDBC, OOP',
     githubUrl: 'https://github.com',
     liveDemoUrl: null,
   },
   {
-    id: 2,
+    id: 3,
     title: 'Predator vs. Predator AI Tournament Simulation',
-    description:
-      'Modeled survival mechanics and trained autonomous agents via Asynchronous Advantage Actor-Critic (A2C) in a dynamic 100×100 arena using parallel GPU acceleration.',
-    techStack: 'Python, PyTorch, CUDA, Machine Learning',
+    bulletPoints: [
+      'Built and trained autonomous predator AI teams using Asynchronous Advantage Actor-Critic (A2C) reinforcement learning [source: 1].',
+      'Modeled complex survival mechanics and competitive behaviors inside a dynamic 100x100 simulation arena [source: 1].',
+      'Accelerated parallel training sessions and performance analysis utilizing PyTorch and NVIDIA CUDA GPU processing [source: 1].'
+    ],
+    techStack: 'Python, PyTorch, CUDA, Machine Learning, Reinforcement Learning',
     githubUrl: 'https://github.com',
     liveDemoUrl: null,
-  },
-  {
-    id: 3,
-    title: 'Personalized Room Design Web App',
-    description:
-      'A responsive web app for browsing room design suggestions and layout customization backed by a secure relational database with full-stack authentication.',
-    techStack: 'React.js, MySQL, Local Storage, Full-Stack Auth',
-    githubUrl: 'https://github.com',
-    liveDemoUrl: 'https://example.com',
   },
   {
     id: 4,
     title: 'ESP32 Real-Time Environmental IoT Monitor',
-    description:
-      'Embedded firmware and cloud-connected web interface for live sensor telemetry visualization with RESTful APIs and MQTT communication.',
-    techStack: 'C/C++, RESTful APIs, HTML/CSS/JS, MQTT',
+    bulletPoints: [
+      'Developed an ESP32 microcontroller system for live environmental monitoring, optimizing C/C++ firmware for wireless sensor telemetry [source: 1].',
+      'Built a responsive web interface (HTML/CSS/JS) for real-time data visualization and remote device control [source: 1].',
+      'Integrated RESTful APIs and MQTT protocols for reliable, low-latency sensor-to-cloud data transmission [source: 1].'
+    ],
+    techStack: 'C/C++, RESTful APIs, HTML/CSS/JS, MQTT, Embedded Systems',
     githubUrl: 'https://github.com',
     liveDemoUrl: null,
+  },
+  {
+    id: 5,
+    title: 'Personalized Room Design Web App',
+    bulletPoints: [
+      'Developed an interactive React.js web application providing automated layout customization and design recommendations [source: 1].',
+      'Implemented secure user authentication and persistent configuration storage backed by a local MySQL database [source: 1].'
+    ],
+    techStack: 'React.js, MySQL, Local Storage, Web Development',
+    githubUrl: 'https://github.com',
+    liveDemoUrl: 'https://example.com',
   },
 ];
 

@@ -60,7 +60,7 @@ function FeaturedProjects() {
       </motion.div>
 
       <div className="featured__grid">
-        {projects.map((project) => {
+        {projects.map((project, index) => {
           const tags = Array.isArray(project.techStack)
             ? project.techStack
             : (project.techStack || '').split(',').map((t) => t.trim()).filter(Boolean);
@@ -68,7 +68,7 @@ function FeaturedProjects() {
           return (
             <motion.article
               key={project.id}
-              className="featured__card"
+              className={`featured__card ${index === 0 ? 'featured__card--highlight' : ''}`}
               variants={cardVariants}
               initial="hidden"
               whileInView="visible"
@@ -83,7 +83,16 @@ function FeaturedProjects() {
               </span>
 
               <h3 className="featured__card-title">{project.title}</h3>
-              <p className="featured__card-desc">{project.description}</p>
+              
+              {Array.isArray(project.bulletPoints) && project.bulletPoints.length > 0 && (
+                <ul className="featured__card-bullets">
+                  {project.bulletPoints.map((bullet, idx) => (
+                    <li key={idx} className="featured__card-bullet">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {tags.length > 0 && (
                 <ul className="featured__tags">

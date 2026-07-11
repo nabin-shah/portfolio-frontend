@@ -11,16 +11,17 @@ import './ExperienceSection.css';
 
 const EXPERIENCES = [
   {
-    id: 'rf-frontend',
+    id: 'rf-thesis',
     Icon: Radar,
     glowColor: 'blue',
-    role: 'Bachelor Thesis & Project Intern',
-    company: 'RF-Frontend GmbH',
-    timeframe: 'Oct 2022 – Jan 2023 & Current Thesis',
+    role: 'Bachelor Thesis Engineer — Automated Drone Detection System',
+    company: 'RF-Frontend GmbH (Kamp-Lintfort, Germany)',
+    timeframe: 'Jan 2026 – Present',
     highlights: [
-      'Designing an automated drone detection system integrating RF signal analysis with optical verification using Python and real-time spectrum analysers.',
-      'Developed an ESP32-based IoT system for environmental monitoring with C/C++ firmware and MQTT communication.',
-      'Built a responsive web interface (HTML/CSS/JS) and RESTful APIs for real-time sensor-to-cloud data visualisation and remote device control.',
+      'Architecting and prototyping an automated drone detection system integrating real-time RF signal analysis with optical camera verification.',
+      'Engineered the hardware control layer using microcontrollers and motorized servo mechanics to dynamically direct antenna positioning.',
+      'Interfaced an Aaronia SPECTRAN V6 Plus real-time spectrum analyzer (sweeping up to 6 GHz) with a custom web control interface.',
+      'Built a full-stack web application (HTML/CSS/JS, Python, currently refactoring backend to Java Spring Boot) for real-time telemetry tracking, live camera feeds, and automated optical alert captures upon drone detection.',
     ],
   },
   {
@@ -28,12 +29,25 @@ const EXPERIENCES = [
     Icon: Cpu,
     glowColor: 'purple',
     role: 'Field Service Engineer',
-    company: 'Vorwerk Elektrowerk GmbH Co. KG',
-    timeframe: 'Sept 2024 – Dec 2025 · Wuppertal, Germany',
+    company: 'Vorwerk Elektrowerk GmbH Co. KG (Wuppertal, Germany)',
+    timeframe: 'Sept 2024 – Dec 2025',
     highlights: [
-      'Executed large-scale IT infrastructure deployments and system diagnostics across enterprise networks, managing Active Directory and Windows 11 environments.',
-      'Managed critical incident escalation via ServiceNow, consistently exceeding SLAs and ensuring minimal business disruption.',
-      'Demonstrated strong analytical troubleshooting, systems networking, and enterprise IT reliability.',
+      'Provided on-site and remote diagnostics for desktop systems, servers, and enterprise peripherals across large-scale IT environments.',
+      'Managed Active Directory permissions and executed modern workplace deployments (Windows 11) while ensuring minimal business disruption.',
+      'Managed critical incident escalation and SLA compliance utilizing ServiceNow ticket orchestration.',
+    ],
+  },
+  {
+    id: 'rf-intern',
+    Icon: Briefcase,
+    glowColor: 'green',
+    role: 'Project Intern — Embedded IoT Systems',
+    company: 'RF-Frontend GmbH (Kamp-Lintfort, Germany)',
+    timeframe: 'Oct 2022 – Jan 2023',
+    highlights: [
+      'Developed an ESP32-based IoT system for real-time environmental monitoring, optimizing C/C++ firmware for wireless sensor telemetry.',
+      'Built a responsive web interface (HTML/CSS/JS) for live data visualization and remote device control.',
+      'Implemented RESTful APIs and MQTT protocols for seamless sensor-to-cloud communication.',
     ],
   },
 ];
