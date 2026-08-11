@@ -1,0 +1,194 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Admin Login — Apple Dark Mode Authentication Screen
+   ═══════════════════════════════════════════════════════════════════ */
+
+.admin-login {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 4.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #050505;
+}
+
+/* ── Ambient Glows ──────────────────────────────────────────────── */
+
+.admin-login__glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.admin-login__glow-orb--blue {
+  width: 500px;
+  height: 500px;
+  top: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(41, 151, 255, 0.15) 0%, transparent 70%);
+}
+
+.admin-login__glow-orb--purple {
+  width: 400px;
+  height: 400px;
+  bottom: -5%;
+  right: -5%;
+  background: radial-gradient(circle, rgba(191, 90, 242, 0.12) 0%, transparent 70%);
+}
+
+/* ── Glassmorphic Container ─────────────────────────────────────── */
+
+.admin-login__container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  padding: 3.5rem 2.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+
+.admin-login__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.admin-login__icon-wrap {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(41, 151, 255, 0.1);
+  color: var(--accent-blue);
+  box-shadow: 0 0 24px rgba(41, 151, 255, 0.2);
+  border: 1px solid rgba(41, 151, 255, 0.2);
+}
+
+.admin-login__title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-login__subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ── Form & Inputs ─────────────────────────────────────────────── */
+
+.admin-login__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-login__error {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 69, 58, 0.1);
+  border: 1px solid rgba(255, 69, 58, 0.2);
+  color: #ff453a;
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.admin-login__input-group {
+  position: relative;
+}
+
+.admin-login__input-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-tertiary);
+  pointer-events: none;
+  transition: color var(--duration-fast) ease;
+}
+
+.admin-login__input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 1rem 1rem 3rem;
+  border-radius: 16px;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all var(--duration-fast) ease;
+  outline: none;
+}
+
+.admin-login__input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.admin-login__input:focus {
+  border-color: var(--accent-blue);
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.1);
+}
+
+.admin-login__input:focus + .admin-login__input-icon,
+.admin-login__input-group:focus-within .admin-login__input-icon {
+  color: var(--accent-blue);
+}
+
+/* ── Submit Button ─────────────────────────────────────────────── */
+
+.admin-login__btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 1rem;
+  border-radius: 16px;
+  border: none;
+  background: var(--accent-blue);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-fast) ease;
+  box-shadow: 0 4px 14px rgba(41, 151, 255, 0.3);
+}
+
+.admin-login__btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(41, 151, 255, 0.4);
+  filter: brightness(1.1);
+}
+
+.admin-login__btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.admin-login__btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.admin-login__spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

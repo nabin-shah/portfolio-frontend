@@ -9,7 +9,7 @@
  * fallback seed data is provided so the UI is never empty.
  */
 
-const API_BASE_URL = 'http://localhost:8080/api';
+const API_BASE_URL = '/api';
 
 /**
  * Fallback seed data — real engineering projects used when the
@@ -131,4 +131,182 @@ export async function sendContactMessage(messageData) {
 
   // The controller returns a plain String, not JSON (HTTP 201)
   return response.text();
+}
+
+/**
+ * ── AUTHENTICATION & ADMIN SECURE ENDPOINTS ─────────────────────
+ */
+
+/**
+ * Logs in the admin user and stores the JWT securely in local storage.
+ * @param {string} username 
+ * @param {string} password 
+ * @returns {Promise<Object>} The response payload containing token and expiresIn.
+ */
+export async function publicLogin(username, password) {
+  const response = await fetch(`${API_BASE_URL}/auth/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ username, password }),
+  });
+
+  if (!response.ok) {
+    throw new Error('Invalid credentials');
+  }
+
+  const data = await response.json();
+  
+  // Persist token in local storage
+  if (data.token) {
+    localStorage.setItem('authToken', data.token);
+  }
+
+  return data;
+}
+
+/**
+ * Helper to dynamically fetch the token and generate the Authorization header.
+ * @returns {Object} Headers object including Bearer token if it exists.
+ */
+export function getAuthorizedHeaders() {
+  const token = localStorage.getItem('authToken');
+  if (token) {
+    return {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    };
+  }
+  return { 'Content-Type': 'application/json' };
+}
+
+/**
+ * Retrieves secured contact messages for the admin dashboard.
+ * Uses the getAuthorizedHeaders() interceptor block.
+ * @returns {Promise<Array>} Array of message objects.
+ */
+export async function getAdminMessages() {
+  const response = await fetch(`${API_BASE_URL}/admin/messages`, {
+    method: 'GET',
+    headers: getAuthorizedHeaders()
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error('Unauthorized');
+  }
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch messages: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+/**
+ * Deletes a secured contact message by ID.
+ * @param {number} id - The ID of the message to delete.
+ * @returns {Promise<void>} Resolves on success.
+ */
+export async function deleteAdminMessage(id) {
+  const response = await fetch(`${API_BASE_URL}/admin/messages/${id}`, {
+    method: 'DELETE',
+    headers: getAuthorizedHeaders()
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error('Unauthorized');
+  }
+
+  if (!response.ok) {
+    throw new Error(`Failed to delete message: ${response.statusText}`);
+  }
+}
+
+/**
+ * ── PHOTOGRAPHY endpoints ─────────────────────
+ */
+
+/**
+ * Fetches all photos for the public gallery.
+ * @returns {Promise<Array>} Array of photo objects
+ */
+export async function getPhotos() {
+  const response = await fetch(`${API_BASE_URL}/photos`);
+  if (!response.ok) {
+    console.warn(`Backend returned ${response.status} when fetching photos.`);
+    return [];
+  }
+  return response.json();
+}
+
+/**
+ * Uploads a new photo using multipart/form-data.
+ * Content-Type is omitted from headers so the browser sets the boundary correctly.
+ * @param {FormData} formData
+ * @returns {Promise<Object>} The saved photo object
+ */
+export async function uploadPhoto(formData, onProgress) {
+  const headers = getAuthorizedHeaders();
+  delete headers['Content-Type']; // Crucial for multipart forms!
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', `${API_BASE_URL}/admin/photos`);
+
+    // Set headers (except Content-Type which is handled by the browser)
+    for (const [key, value] of Object.entries(headers)) {
+      xhr.setRequestHeader(key, value);
+    }
+
+    // Upload progress event
+    if (xhr.upload && onProgress) {
+      xhr.upload.onprogress = (event) => {
+        if (event.lengthComputable) {
+          const percentComplete = Math.round((event.loaded / event.total) * 100);
+          onProgress(percentComplete);
+        }
+      };
+    }
+
+    xhr.onload = () => {
+      if (xhr.status === 401 || xhr.status === 403) {
+        reject(new Error('Unauthorized'));
+      } else if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          const data = JSON.parse(xhr.responseText);
+          resolve(data);
+        } catch (e) {
+          resolve(xhr.responseText);
+        }
+      } else {
+        reject(new Error(`Failed to upload photo: ${xhr.statusText}`));
+      }
+    };
+
+    xhr.onerror = () => {
+      reject(new Error('Network error during upload'));
+    };
+
+    xhr.send(formData);
+  });
+}
+
+/**
+ * Deletes a photo securely.
+ * @param {number} id
+ */
+export async function deletePhoto(id) {
+  const response = await fetch(`${API_BASE_URL}/admin/photos/${id}`, {
+    method: 'DELETE',
+    headers: getAuthorizedHeaders()
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error('Unauthorized');
+  }
+
+  if (!response.ok) {
+    throw new Error(`Failed to delete photo: ${response.statusText}`);
+  }
 }

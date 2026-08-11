@@ -12,6 +12,8 @@ import ContactForm from './features/contact/ContactForm';
 import ProjectsPage from './features/projects/ProjectsPage';
 import ContactPage from './features/contact/ContactPage';
 import PhotographyPage from './features/photography/PhotographyPage';
+import AdminLogin from './features/admin/AdminLogin';
+import AdminDashboard from './features/admin/AdminDashboard';
 import './App.css';
 
 /**
@@ -22,6 +24,8 @@ import './App.css';
  *   /projects  → Full archive with search
  *   /photography → Visual gallery layout
  *   /contact   → Standalone contact page with details + form
+ *   /admin     → Secure admin login
+ *   /admin/dashboard → Secure admin messages viewer
  *
  * Persistent elements: Navbar (top), Footer (bottom).
  */
@@ -62,6 +66,10 @@ function App() {
 
           {/* Standalone contact page with details + form */}
           <Route path="/contact" element={<ContactPage />} />
+
+          {/* Admin Area */}
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Routes>
       </main>
 

@@ -1,0 +1,286 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Admin Dashboard — Apple Dark Mode Secure View
+   ═══════════════════════════════════════════════════════════════════ */
+
+.admin-dash {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 4.5rem);
+  background-color: #050505;
+  padding: 4rem 1.5rem;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+/* ── Ambient Glows ──────────────────────────────────────────────── */
+
+.admin-dash__glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+}
+
+.admin-dash__glow-orb--blue {
+  width: 600px;
+  height: 600px;
+  top: -15%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(41, 151, 255, 0.08) 0%, transparent 70%);
+}
+
+.admin-dash__glow-orb--purple {
+  width: 500px;
+  height: 500px;
+  bottom: -10%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(191, 90, 242, 0.08) 0%, transparent 70%);
+}
+
+/* ── Layout ─────────────────────────────────────────────────────── */
+
+.admin-dash__container {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Header ────────────────────────────────────────────────────── */
+
+.admin-dash__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-dash__header-left {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.admin-dash__icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: rgba(41, 151, 255, 0.1);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(41, 151, 255, 0.2);
+  box-shadow: 0 0 20px rgba(41, 151, 255, 0.15);
+}
+
+.admin-dash__title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 0 0 0.2rem;
+  letter-spacing: -0.02em;
+}
+
+.admin-dash__subtitle {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Logout Button */
+.admin-dash__logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 69, 58, 0.1);
+  color: #ff453a;
+  border: 1px solid rgba(255, 69, 58, 0.2);
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.admin-dash__logout-btn:hover {
+  background: rgba(255, 69, 58, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ── Tab Switcher ────────────────────────────────────────────────── */
+
+.admin-dash__tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-dash__tab {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.admin-dash__tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.admin-dash__tab.active {
+  background: var(--accent-blue);
+  color: #fff;
+  border-color: rgba(41, 151, 255, 0.5);
+  box-shadow: 0 4px 14px rgba(41, 151, 255, 0.3);
+}
+
+/* ── Content & States ───────────────────────────────────────────── */
+
+.admin-dash__content {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 24px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.admin-dash__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  gap: 1rem;
+}
+
+.admin-dash__spinner {
+  color: var(--accent-blue);
+  animation: spin 1s linear infinite;
+}
+
+.admin-dash__empty-icon {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.admin-dash__state--error {
+  color: #ff453a;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ── Table ─────────────────────────────────────────────────────── */
+
+.admin-dash__table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-dash__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-dash__table th {
+  padding: 1.25rem 1.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.admin-dash__table td {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.admin-dash__table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.admin-dash__table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-dash__td-name {
+  font-weight: 600;
+  color: #ffffff !important;
+  white-space: nowrap;
+}
+
+.admin-dash__td-email a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.admin-dash__td-email a:hover {
+  text-decoration: underline;
+}
+
+.admin-dash__td-body {
+  max-width: 400px;
+  line-height: 1.6;
+}
+
+.admin-dash__td-date {
+  white-space: nowrap;
+  color: var(--text-tertiary) !important;
+  font-size: 0.85rem !important;
+}
+
+/* Actions Column & Delete Button */
+.admin-dash__td-actions {
+  text-align: right;
+  width: 60px;
+}
+
+.admin-dash__delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.admin-dash__delete-btn:hover {
+  background: rgba(255, 69, 58, 0.1);
+  border-color: rgba(255, 69, 58, 0.3);
+  transform: scale(1.05);
+}
+
+.admin-dash__delete-btn svg {
+  color: var(--text-tertiary);
+  width: 16px;
+  height: 16px;
+  transition: color var(--duration-fast) ease;
+}
+
+.admin-dash__delete-btn:hover svg {
+  color: #ff453a;
+}

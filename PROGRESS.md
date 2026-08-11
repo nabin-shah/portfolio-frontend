@@ -191,6 +191,24 @@
 | 2   | `src/features/home/TechnicalSkills.css` — Styled 3-column layout with glowing bullets | ✅ Done |
 | 3   | `src/App.jsx` — Removed `ContactForm` from landing page and injected `TechnicalSkills` | ✅ Done |
 
+## Task 11: Dynamic Hero Interactions
+
+| #   | Task                                                                              | Status |
+| --- | --------------------------------------------------------------------------------- | ------ |
+| 1   | `src/features/home/Hero.jsx` — Inserted personalized "I'm Nabin" greeting         | ✅ Done |
+| 2   | `src/features/home/Hero.jsx` — Added photography gallery teaser blurb and link    | ✅ Done |
+| 3   | `src/features/home/Hero.jsx` — Engineered looping `AnimatePresence` tech badge    | ✅ Done |
+| 4   | `src/features/home/Hero.css` — Styled glassmorphic orbiting tech badge            | ✅ Done |
+
+## Task 12: Secure Admin Authentication & Dashboard
+
+| #   | Task                                                                              | Status |
+| --- | --------------------------------------------------------------------------------- | ------ |
+| 1   | `src/services/api.js` — Added JWT login, secure interceptors, and message fetching | ✅ Done |
+| 2   | `src/features/admin/AdminLogin.jsx` — Built secure, glassmorphic login interface  | ✅ Done |
+| 3   | `src/features/admin/AdminDashboard.jsx` — Engineered dashboard with message table | ✅ Done |
+| 4   | `src/features/admin/AdminDashboard.jsx` — Implemented live message deletion       | ✅ Done |
+
 ---
 
 ## Upcoming Tasks

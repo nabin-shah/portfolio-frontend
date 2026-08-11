@@ -291,3 +291,69 @@
   );
   pointer-events: none;
 }
+
+/* ── Floating Tech Badge ───────────────────────────────────────── */
+
+.hero__tech-badge-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* so they don't block clicks */
+}
+
+@media (max-width: 768px) {
+  .hero__tech-badge-container {
+    display: none; /* Hide on mobile so badges don't overflow the screen */
+  }
+}
+
+.hero__tech-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  border-radius: 999px; /* Force perfect pill shape */
+  background: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  z-index: 10;
+}
+
+.hero__tech-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero__tech-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Dynamic color variants */
+.hero__tech-badge--blue .hero__tech-icon-wrap { 
+  color: var(--accent-blue); 
+  background: rgba(41, 151, 255, 0.15); 
+  box-shadow: 0 0 12px rgba(41, 151, 255, 0.3);
+}
+.hero__tech-badge--green .hero__tech-icon-wrap { 
+  color: var(--accent-green); 
+  background: rgba(48, 209, 88, 0.15); 
+  box-shadow: 0 0 12px rgba(48, 209, 88, 0.3);
+}
+.hero__tech-badge--purple .hero__tech-icon-wrap { 
+  color: var(--accent-purple); 
+  background: rgba(191, 90, 242, 0.15); 
+  box-shadow: 0 0 12px rgba(191, 90, 242, 0.3);
+}

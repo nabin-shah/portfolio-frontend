@@ -1,6 +1,20 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ArrowRight,
+  MessageCircle,
+  Code2,
+  Server,
+  Box,
+  GitBranch,
+  Terminal,
+  Code,
+  Hexagon,
+  Database,
+  Cloud,
+  Network
+} from 'lucide-react';
 import profileImg from '../../assets/profile.jpg';
 import './Hero.css';
 
@@ -34,6 +48,19 @@ const itemVariants = {
     transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] },
   },
 };
+
+const TECH_STACK = [
+  { name: 'Java', Icon: Code2, color: 'blue', pos: { top: '10%', left: '-5%' }, delay: 0 },
+  { name: 'Spring Boot', Icon: Server, color: 'green', pos: { top: '20%', right: '-35%' }, delay: 2.5 },
+  { name: 'Docker', Icon: Box, color: 'blue', pos: { bottom: '25%', left: '-5%' }, delay: 1.2 },
+  { name: 'Git', Icon: GitBranch, color: 'purple', pos: { bottom: '15%', right: '-25%' }, delay: 3.8 },
+  { name: 'Linux', Icon: Terminal, color: 'green', pos: { top: '50%', left: '5%' }, delay: 5.1 },
+  { name: 'React', Icon: Code, color: 'blue', pos: { top: '60%', right: '-30%' }, delay: 0.7 },
+  { name: 'Node.js', Icon: Hexagon, color: 'green', pos: { top: '-5%', right: '-15%' }, delay: 4.4 },
+  { name: 'SQL', Icon: Database, color: 'purple', pos: { bottom: '5%', left: '15%' }, delay: 2.1 },
+  { name: 'Cloudflare', Icon: Cloud, color: 'blue', pos: { bottom: '45%', left: '-10%' }, delay: 6.3 },
+  { name: 'DS & Algo', Icon: Network, color: 'purple', pos: { top: '-10%', right: '-5%' }, delay: 1.9 }
+];
 
 function Hero() {
   return (
@@ -119,6 +146,37 @@ function Hero() {
               loading="eager"
             />
           </motion.div>
+
+          {/* Floating Tech Badges (Multiple, Popping in all directions) */}
+          <div className="hero__tech-badge-container">
+            {TECH_STACK.map((tech) => {
+              const TechIcon = tech.Icon;
+              return (
+                <motion.div
+                  key={tech.name}
+                  className={`hero__tech-badge hero__tech-badge--${tech.color}`}
+                  style={tech.pos}
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    opacity: [0, 1, 1, 0],
+                    y: [15, 0, -5, -15],
+                    scale: [0.9, 1, 1, 0.9],
+                  }}
+                  transition={{
+                    duration: 6,
+                    repeat: Infinity,
+                    delay: tech.delay,
+                    ease: "easeInOut",
+                  }}
+                >
+                  <div className="hero__tech-icon-wrap">
+                    <TechIcon size={16} strokeWidth={2.5} />
+                  </div>
+                  <span className="hero__tech-name">{tech.name}</span>
+                </motion.div>
+              );
+            })}
+          </div>
         </motion.div>
       </div>
     </section>
