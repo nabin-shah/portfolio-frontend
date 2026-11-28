@@ -25,7 +25,7 @@ const SEED_PROJECTS = [
       'Configured Cloudflare Tunnels to securely route public domain traffic to the local application without opening router firewall ports or exposing local IPs.'
     ],
     techStack: 'Java 17, Spring Boot 3, React 19, PostgreSQL, Cloudflare Tunnels, Bare-Metal Linux, Vite',
-    githubUrl: 'https://github.com/mrshah/portfolio',
+    githubUrl: 'https://github.com/nabin-shah/portfolio-frontend',
     liveDemoUrl: '/',
   },
   {
@@ -49,8 +49,20 @@ const SEED_PROJECTS = [
       'Accelerated parallel training sessions and performance analysis utilizing PyTorch and NVIDIA CUDA GPU processing.'
     ],
     techStack: 'Python, PyTorch, CUDA, Machine Learning, Reinforcement Learning',
-    githubUrl: 'https://github.com',
-    liveDemoUrl: null,
+    githubUrl: 'https://github.com/nabin-shah/Predator-vs-Predator-Tournament-Simulation',
+    liveDemoUrl: 'https://nabin-shah.github.io/Predator-vs-Predator-Tournament-Simulation/',
+  },
+  {
+    id: 6,
+    title: 'N-Queens Backtracking Visualizer',
+    bulletPoints: [
+      'Built an interactive visualizer that animates recursive backtracking for the N-Queens problem on boards from 4×4 to 10×10, with step-by-step mode, speed control and live counters for checks, backtracks and solutions.',
+      'Ported the original Java Swing application to a standalone browser version, using a JavaScript generator that separates the search algorithm from the animation.',
+      'Verified correctness with automated tests against known solution counts, such as the 92 solutions of the classic 8-queens puzzle.'
+    ],
+    techStack: 'Java, Swing, JavaScript, Algorithms, Backtracking, Recursion',
+    githubUrl: 'https://github.com/nabin-shah/NQueens-problems-with-GUI-Backtracking-',
+    liveDemoUrl: 'https://nabin-shah.github.io/NQueens-problems-with-GUI-Backtracking-/',
   },
   {
     id: 4,
@@ -66,14 +78,15 @@ const SEED_PROJECTS = [
   },
   {
     id: 5,
-    title: 'Personalized Room Design Web App',
+    title: 'Cinemaform: 3D Home Theater Planner',
     bulletPoints: [
-      'Developed an interactive React.js web application providing automated layout customization and design recommendations.',
-      'Implemented secure user authentication and persistent configuration storage backed by a local MySQL database.'
+      'Built an interactive 3D room planner in React and Three.js where users drag the listening seat, projector and front speakers, and inspect the room from seat height.',
+      'Implemented a layout engine that scores listening positions on viewing angle, sightlines, projector throw and speaker placement, with live warnings and one-click "Optimize placement".',
+      'Added local saving, JSON import/export and a printable floorplan report; the calculations are covered by automated tests and deployed to GitHub Pages with GitHub Actions.'
     ],
-    techStack: 'React.js, MySQL, Local Storage, Web Development',
-    githubUrl: 'https://github.com',
-    liveDemoUrl: null,
+    techStack: 'React, Three.js, React Three Fiber, Zustand, Vite, GitHub Actions',
+    githubUrl: 'https://github.com/nabin-shah/Room-Design-Cinema-',
+    liveDemoUrl: 'https://nabin-shah.github.io/Room-Design-Cinema-/',
   },
 ];
 
