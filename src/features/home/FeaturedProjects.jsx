@@ -1,7 +1,8 @@
+import LiveDemoPreview from '../../components/LiveDemoPreview';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, GitBranch, ExternalLink } from 'lucide-react';
+import { ArrowRight, GitBranch, Code2, Database, Server, BrainCircuit } from 'lucide-react';
 import { getProjects } from '../../services/api';
 import './FeaturedProjects.css';
 
@@ -21,6 +22,12 @@ const cardVariants = {
   },
 };
 
+function isMachineLearning(project) {
+  return /machine learning|reinforcement learning|pytorch|tensorflow|\bai\b/i.test(
+    `${project.title} ${Array.isArray(project.techStack) ? project.techStack.join(' ') : project.techStack || ''}`
+  );
+}
+
 function FeaturedProjects() {
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,7 +37,11 @@ function FeaturedProjects() {
     async function load() {
       try {
         const data = await getProjects();
-        if (!cancelled) setProjects(data.slice(0, 2));
+        if (!cancelled) {
+          // Pair the first project with an AI/ML example when one is available.
+          const mlProject = data.find((project) => project.id !== data[0]?.id && isMachineLearning(project));
+          setProjects([data[0], mlProject || data[1]].filter(Boolean));
+        }
       } catch {
         /* fallback already handled in api.js */
       } finally {
@@ -41,10 +52,8 @@ function FeaturedProjects() {
     return () => { cancelled = true; };
   }, []);
 
-  if (loading) return null; // hero is above; no need for skeleton here
-
   return (
-    <section className="featured" aria-label="Featured projects">
+    <section className="featured" id="selected-work" aria-label="Featured projects">
       <motion.div
         className="featured__header"
         initial={{ opacity: 0, y: 20 }}
@@ -52,13 +61,14 @@ function FeaturedProjects() {
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
       >
-        <span className="featured__eyebrow">Showcase</span>
-        <h2 className="featured__heading">Featured Engineering</h2>
+        <span className="featured__eyebrow">01 / SELECTED WORK</span>
+        <h2 className="featured__heading">Software & AI projects.</h2>
         <p className="featured__subheading">
-          Selected projects demonstrating full-stack capability and systems thinking.
+          Full-stack applications and hands-on experiments in machine learning.
         </p>
       </motion.div>
 
+      {loading && <p className="featured__loading" role="status">Loading selected work…</p>}
       <div className="featured__grid">
         {projects.map((project, index) => {
           const tags = Array.isArray(project.techStack)
@@ -75,11 +85,13 @@ function FeaturedProjects() {
               viewport={{ once: true, margin: '-80px' }}
             >
               {/* Accent top bar */}
-              <div className="featured__card-accent" aria-hidden="true" />
+              <div className="featured__card-accent" aria-hidden="true">
+                <div className="featured__illustration"><span><Code2 size={28} strokeWidth={1.2} /></span><i /><span>{isMachineLearning(project) ? <BrainCircuit size={28} strokeWidth={1.2} /> : <Server size={28} strokeWidth={1.2} />}</span><i /><span><Database size={28} strokeWidth={1.2} /></span></div>
+              </div>
 
               {/* Number badge */}
               <span className="featured__number">
-                {String(project.id).padStart(2, '0')}
+                {String(index + 1).padStart(2, '0')} / {isMachineLearning(project) ? 'MACHINE LEARNING' : 'SOFTWARE ENGINEERING'}
               </span>
 
               <h3 className="featured__card-title">{project.title}</h3>
@@ -114,17 +126,7 @@ function FeaturedProjects() {
                     Source Code
                   </a>
                 )}
-                {project.liveDemoUrl && (
-                  <a
-                    href={project.liveDemoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="featured__link featured__link--demo"
-                  >
-                    <ExternalLink size={16} strokeWidth={1.8} />
-                    Live Demo
-                  </a>
-                )}
+                <LiveDemoPreview url={project.liveDemoUrl} title={project.title} className="featured__link featured__link--demo" />
               </div>
             </motion.article>
           );
@@ -140,7 +142,7 @@ function FeaturedProjects() {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <Link to="/projects" className="featured__cta">
-          Explore All Projects in Archive
+          Explore all projects
           <ArrowRight size={18} strokeWidth={2} />
         </Link>
       </motion.div>

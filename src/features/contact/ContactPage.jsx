@@ -16,16 +16,16 @@ const CONTACT_DETAILS = [
     id: 'email',
     Icon: Mail,
     label: 'Email',
-    value: 'mr.shahnabin@gmail.com',
-    href: 'mailto:mr.shahnabin@gmail.com',
+    value: 'contact@shahji.tech',
+    href: 'mailto:contact@shahji.tech',
     glowColor: 'blue',
   },
   {
     id: 'phone',
     Icon: Phone,
     label: 'Phone',
-    value: '+49 152 38048867',
-    href: 'tel:+4915238048867',
+    value: '',
+    href: 'tel:+49',
     glowColor: 'green',
   },
   {
@@ -40,8 +40,8 @@ const CONTACT_DETAILS = [
     id: 'location',
     Icon: MapPin,
     label: 'Location',
-    value: 'Kamp-Lintfort / Duisburg area, Germany',
-    subtext: 'Available for Java / Software Development roles',
+    value: 'Duisburg, Germany',
+    subtext: 'Open to software, ML, and AI engineering roles',
     href: null,
     glowColor: 'orange',
   },
@@ -65,7 +65,8 @@ function ContactPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="contact-page__title">Let&rsquo;s Connect</h1>
+        <p className="eyebrow">LET’S MAKE SOMETHING GOOD</p>
+        <h1 className="contact-page__title">It starts with hello.</h1>
         <p className="contact-page__subtitle">
           Whether you have a project in mind, a job opportunity, or just want to say hello —
           I&rsquo;d love to hear from you.
@@ -80,7 +81,7 @@ function ContactPage() {
           animate="visible"
           transition={{ staggerChildren: 0.1, delayChildren: 0.3 }}
         >
-          {CONTACT_DETAILS.map(({ id, Icon, label, value, subtext, href, glowColor }) => (
+          {CONTACT_DETAILS.filter((detail) => detail.value).map(({ id, Icon, label, value, subtext, href, glowColor }) => (
             <motion.div
               key={id}
               className={`contact-page__badge contact-page__badge--${glowColor}`}

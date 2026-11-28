@@ -51,8 +51,8 @@ function CertificateSection() {
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
       >
-        <span className="certificates__eyebrow">Credentials</span>
-        <h2 className="certificates__heading">Industry Certifications</h2>
+        <span className="certificates__eyebrow">05 / KEEP LEARNING</span>
+        <h2 className="certificates__heading">Certifications</h2>
         <p className="certificates__subheading">
           Continuous technical advancement verified through professional LinkedIn Learning pathways.
         </p>

@@ -104,8 +104,11 @@ function ContactForm() {
             onChange={handleChange}
             disabled={isLoading}
             autoComplete="name"
+            required
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'contact-name-error' : undefined}
           />
-          {errors.name && <span className="contact-form__error">{errors.name}</span>}
+          {errors.name && <span id="contact-name-error" className="contact-form__error" role="alert">{errors.name}</span>}
         </div>
 
         {/* Email */}
@@ -123,8 +126,11 @@ function ContactForm() {
             onChange={handleChange}
             disabled={isLoading}
             autoComplete="email"
+            required
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'contact-email-error' : undefined}
           />
-          {errors.email && <span className="contact-form__error">{errors.email}</span>}
+          {errors.email && <span id="contact-email-error" className="contact-form__error" role="alert">{errors.email}</span>}
         </div>
 
         {/* Message */}
@@ -138,13 +144,16 @@ function ContactForm() {
             id="contact-message"
             name="message"
             rows="5"
+            required
+            aria-invalid={!!errors.message}
+            aria-describedby={errors.message ? 'contact-message-error' : undefined}
             className="contact-form__input contact-form__textarea"
             placeholder="Write your message here…"
             value={formData.message}
             onChange={handleChange}
             disabled={isLoading}
           />
-          {errors.message && <span className="contact-form__error">{errors.message}</span>}
+          {errors.message && <span id="contact-message-error" className="contact-form__error" role="alert">{errors.message}</span>}
         </div>
 
         {/* Submit */}

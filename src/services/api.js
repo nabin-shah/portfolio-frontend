@@ -20,8 +20,8 @@ const SEED_PROJECTS = [
     id: 1,
     title: 'Self-Hosted Full-Stack Portfolio & Linux Server',
     bulletPoints: [
-      'Engineered a decoupled full-stack web application utilizing Java Spring Boot 3 REST APIs and a responsive React 19 interface.',
-      'Provisioned and deployed a bare-metal Linux server (Lenovo ThinkCentre M720q) running a persistent PostgreSQL database.',
+      'Engineered a full-stack web application utilizing Java Spring Boot 3 REST APIs and a responsive React 19 interface.',
+      'Provisioned and deployed a Linux server (Lenovo ThinkCentre M720q) running a PostgreSQL database.',
       'Configured Cloudflare Tunnels to securely route public domain traffic to the local application without opening router firewall ports or exposing local IPs.'
     ],
     techStack: 'Java 17, Spring Boot 3, React 19, PostgreSQL, Cloudflare Tunnels, Bare-Metal Linux, Vite',
@@ -32,9 +32,9 @@ const SEED_PROJECTS = [
     id: 2,
     title: 'Multiplayer Typing Race Game with Score Tracking',
     bulletPoints: [
-      'Built a multithreaded command-line typing game in Java utilizing Socket programming for real-time concurrent client sessions [source: 1].',
-      'Implemented strict thread synchronization mechanisms across shared server resources to ensure data consistency and smooth gameplay [source: 1].',
-      'Architected persistent player score tracking and user authentication backed by a relational database via JDBC [source: 1].'
+      'Built a multithreaded command-line typing game in Java utilizing Socket programming for real-time concurrent client sessions.',
+      'Implemented strict thread synchronization mechanisms across shared server resources to ensure data consistency and smooth gameplay.',
+      'Architected persistent player score tracking and user authentication backed by a relational database via JDBC.'
     ],
     techStack: 'Java, Multithreading, Socket Programming, JDBC, OOP',
     githubUrl: 'https://github.com',
@@ -44,9 +44,9 @@ const SEED_PROJECTS = [
     id: 3,
     title: 'Predator vs. Predator AI Tournament Simulation',
     bulletPoints: [
-      'Built and trained autonomous predator AI teams using Asynchronous Advantage Actor-Critic (A2C) reinforcement learning [source: 1].',
-      'Modeled complex survival mechanics and competitive behaviors inside a dynamic 100x100 simulation arena [source: 1].',
-      'Accelerated parallel training sessions and performance analysis utilizing PyTorch and NVIDIA CUDA GPU processing [source: 1].'
+      'Built and trained autonomous predator AI teams using Asynchronous Advantage Actor-Critic (A2C) reinforcement learning.',
+      'Modeled complex survival mechanics and competitive behaviors inside a dynamic 100x100 simulation arena.',
+      'Accelerated parallel training sessions and performance analysis utilizing PyTorch and NVIDIA CUDA GPU processing.'
     ],
     techStack: 'Python, PyTorch, CUDA, Machine Learning, Reinforcement Learning',
     githubUrl: 'https://github.com',
@@ -56,9 +56,9 @@ const SEED_PROJECTS = [
     id: 4,
     title: 'ESP32 Real-Time Environmental IoT Monitor',
     bulletPoints: [
-      'Developed an ESP32 microcontroller system for live environmental monitoring, optimizing C/C++ firmware for wireless sensor telemetry [source: 1].',
-      'Built a responsive web interface (HTML/CSS/JS) for real-time data visualization and remote device control [source: 1].',
-      'Integrated RESTful APIs and MQTT protocols for reliable, low-latency sensor-to-cloud data transmission [source: 1].'
+      'Developed an ESP32 microcontroller system for live environmental monitoring, optimizing C/C++ firmware for wireless sensor telemetry.',
+      'Built a responsive web interface (HTML/CSS/JS) for real-time data visualization and remote device control.',
+      'Integrated RESTful APIs and MQTT protocols for reliable, low-latency sensor-to-cloud data transmission.'
     ],
     techStack: 'C/C++, RESTful APIs, HTML/CSS/JS, MQTT, Embedded Systems',
     githubUrl: 'https://github.com',
@@ -68,12 +68,12 @@ const SEED_PROJECTS = [
     id: 5,
     title: 'Personalized Room Design Web App',
     bulletPoints: [
-      'Developed an interactive React.js web application providing automated layout customization and design recommendations [source: 1].',
-      'Implemented secure user authentication and persistent configuration storage backed by a local MySQL database [source: 1].'
+      'Developed an interactive React.js web application providing automated layout customization and design recommendations.',
+      'Implemented secure user authentication and persistent configuration storage backed by a local MySQL database.'
     ],
     techStack: 'React.js, MySQL, Local Storage, Web Development',
     githubUrl: 'https://github.com',
-    liveDemoUrl: 'https://example.com',
+    liveDemoUrl: null,
   },
 ];
 
@@ -99,7 +99,14 @@ export async function getProjects() {
       return SEED_PROJECTS;
     }
 
-    return data;
+    // Spring returns description/liveUrl; older content uses bulletPoints/liveDemoUrl.
+    return data.map((project) => ({
+      ...project,
+      bulletPoints: Array.isArray(project.bulletPoints) && project.bulletPoints.length
+        ? project.bulletPoints
+        : (project.description || '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean),
+      liveDemoUrl: project.liveDemoUrl || project.liveUrl || null,
+    }));
   } catch (err) {
     // Network error — backend is unreachable
     console.warn('Backend unreachable, using fallback seed data:', err.message);
@@ -224,6 +231,30 @@ export async function deleteAdminMessage(id) {
 }
 
 /**
+ * Sends a direct reply to a contact message.
+ * @param {number} id - The ID of the message to reply to.
+ * @param {string} subject - The subject of the reply.
+ * @param {string} message - The body of the reply.
+ * @returns {Promise<void>} Resolves on success.
+ */
+export async function replyToAdminMessage(id, subject, message) {
+  const response = await fetch(`${API_BASE_URL}/admin/messages/${id}/reply`, {
+    method: 'POST',
+    headers: getAuthorizedHeaders(),
+    body: JSON.stringify({ subject, message })
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error('Unauthorized');
+  }
+
+  if (!response.ok) {
+    const errorBody = await response.json().catch(() => null);
+    throw new Error(errorBody?.message || `Failed to send reply: ${response.statusText}`);
+  }
+}
+
+/**
  * ── PHOTOGRAPHY endpoints ─────────────────────
  */
 
@@ -234,8 +265,7 @@ export async function deleteAdminMessage(id) {
 export async function getPhotos() {
   const response = await fetch(`${API_BASE_URL}/photos`);
   if (!response.ok) {
-    console.warn(`Backend returned ${response.status} when fetching photos.`);
-    return [];
+    throw new Error(`Failed to load photos: ${response.status}`);
   }
   return response.json();
 }

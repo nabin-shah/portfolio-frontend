@@ -1,60 +1,42 @@
-import { NavLink, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Briefcase, Mail, LayoutDashboard, Camera } from 'lucide-react';
+import { NavLink, Link } from 'react-router-dom';
+import { ArrowUpRight, Sun, Moon } from 'lucide-react';
 import './Navbar.css';
 
-/**
- * Navbar — Floating glassmorphic pill navigation.
- *
- * Inspired by Apple's MacBook Pro page navigation:
- * sticky, centered, translucent, with smooth hover transitions.
- * Uses react-router-dom NavLink for active-state highlighting.
- */
-
 const NAV_ITEMS = [
-  { to: '/', label: 'Overview', icon: LayoutDashboard },
-  { to: '/projects', label: 'All Projects', icon: Briefcase },
-  { to: '/photography', label: 'Photography', icon: Camera },
-  { to: '/contact', label: 'Contact', icon: Mail },
+  { to: '/', label: 'Overview' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/photography', label: 'Photography' },
+  { to: '/contact', label: 'Contact' },
 ];
 
-function Navbar() {
-  const location = useLocation();
-
+export default function Navbar({ theme, onToggleTheme, showThemeToggle = true }) {
   return (
-    <motion.header
-      className="navbar"
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-    >
-      <nav className="navbar__pill" aria-label="Main navigation">
-        {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === '/'}
-            className={({ isActive }) =>
-              `navbar__link ${isActive ? 'navbar__link--active' : ''}`
-            }
-          >
-            {/* Active indicator dot */}
-            {location.pathname === to ||
-            (to === '/' && location.pathname === '/') ? (
-              <motion.span
-                className="navbar__active-indicator"
-                layoutId="nav-active"
-                transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-              />
-            ) : null}
-
-            <Icon size={16} strokeWidth={1.8} className="navbar__icon" />
-            <span className="navbar__label">{label}</span>
-          </NavLink>
-        ))}
-      </nav>
-    </motion.header>
+    <header className="navbar">
+      <div className="navbar__inner">
+        <Link to="/" className="navbar__brand" aria-label="Nabin Shah home">
+          <span className="navbar__monogram">ns<span>.</span></span>
+          <span className="navbar__tagline">Software · AI · ML</span>
+        </Link>
+        <nav className="navbar__links" aria-label="Main navigation">
+          {NAV_ITEMS.map(({ to, label }) => (
+            <NavLink key={to} to={to} end={to === '/'}
+              className={({ isActive }) => `navbar__link${isActive ? ' navbar__link--active' : ''}`}>
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="navbar__actions">
+          <Link to="/contact" className="navbar__cta">Let’s talk <ArrowUpRight size={16} /></Link>
+          {showThemeToggle && (
+            <button type="button" className="navbar__theme-toggle" onClick={onToggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
+              <Sun size={19} strokeWidth={1.6} className={`navbar__theme-icon ${theme === 'dark' ? 'navbar__theme-icon--visible' : ''}`} aria-hidden="true" />
+              <Moon size={18} strokeWidth={1.6} className={`navbar__theme-icon ${theme === 'light' ? 'navbar__theme-icon--visible' : ''}`} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </div>
+    </header>
   );
 }
-
-export default Navbar;

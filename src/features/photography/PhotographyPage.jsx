@@ -1,181 +1,104 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, MapPin, Maximize2, Loader2, AlertCircle, Download, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import { Camera, MapPin, Loader2, AlertCircle, Download, X } from 'lucide-react';
 import { getPhotos } from '../../services/api';
 import './PhotographyPage.css';
 
-/**
- * PhotographyPage — Visual gallery layout.
- *
- * Uses CSS columns (masonry-like) to seamlessly stack images
- * of varying aspect ratios without awkward cropping.
- */
-
-function PhotographyPage() {
+export default function PhotographyPage() {
   const [photos, setPhotos] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [downloadError, setDownloadError] = useState('');
+  const dialogRef = useRef(null);
 
   useEffect(() => {
-    const fetchPhotos = async () => {
-      try {
-        const data = await getPhotos();
-        setPhotos(data || []);
-      } catch (err) {
-        setError('Failed to load gallery.');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchPhotos();
+    let cancelled = false;
+    getPhotos()
+      .then((data) => { if (!cancelled) setPhotos(data || []); })
+      .catch(() => { if (!cancelled) setError('The gallery couldn’t load. Please try again in a moment.'); })
+      .finally(() => { if (!cancelled) setIsLoading(false); });
+    return () => { cancelled = true; };
   }, []);
 
-  // Force cross-origin download using Blob to prevent browser navigation
-  const handleDownload = async (photo, e) => {
-    e.stopPropagation();
+  // Native dialog provides keyboard focus containment, Escape, and focus restoration.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!selectedPhoto) {
+      if (dialog.open) dialog.close();
+      return;
+    }
+    dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [selectedPhoto]);
+
+  async function handleDownload(photo) {
+    setDownloadError('');
     try {
       const response = await fetch(photo.imageUrl);
+      if (!response.ok) throw new Error('Download failed');
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      // Provide a clean filename
-      link.download = `${photo.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.jpg`;
+      link.download = `${(photo.title || 'photograph').replace(/[^a-z0-9]/gi, '_').toLowerCase()}.jpg`;
       document.body.appendChild(link);
       link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-    } catch (err) {
-      console.error('Download failed:', err);
-      alert('Failed to download image.');
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      setDownloadError('This image couldn’t be downloaded. Please try again.');
     }
-  };
+  }
 
   return (
-    <div className="photography page-enter">
-      {/* Header */}
-      <motion.header
-        className="photography__header"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="photography__icon-wrap">
-          <Camera size={32} strokeWidth={1.5} />
-        </div>
-        <h1 className="photography__title">Visual Perspective & Composition</h1>
-        <p className="photography__subtitle">
-          A curated collection of moments captured through a Sony Alpha 7 IV & Sony FE 24-70mm f/2.8 GM lens.
-        </p>
+    <section className="photography" aria-labelledby="photography-title">
+      <motion.header className="photography__header" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5 }}>
+        <p className="eyebrow">AWAY FROM THE KEYBOARD</p>
+        <h1 id="photography-title" className="photography__title">A different kind of focus.</h1>
+        <p className="photography__subtitle">A curated collection of moments captured through a Sony Alpha 7 V. A little light, a new perspective, and a reason to slow down.</p>
       </motion.header>
-
-      {/* Masonry Gallery Grid */}
+      {downloadError && <p className="photography__download-error" role="alert">{downloadError}</p>}
       {isLoading ? (
-        <div className="admin-dash__state" style={{ minHeight: '400px' }}>
-          <Loader2 className="admin-dash__spinner" size={40} />
-          <p>Loading high-resolution gallery...</p>
-        </div>
+        <div className="photography__state" role="status"><Loader2 className="photography__spinner" size={32} /><p>Bringing the gallery into focus…</p></div>
       ) : error ? (
-        <div className="admin-dash__state admin-dash__state--error" style={{ minHeight: '400px' }}>
-          <AlertCircle size={40} />
-          <p>{error}</p>
-        </div>
+        <div className="photography__state photography__state--error" role="alert"><AlertCircle size={32} /><p>{error}</p></div>
       ) : photos.length === 0 ? (
-        <div className="admin-dash__state" style={{ minHeight: '400px' }}>
-          <Camera size={40} className="admin-dash__empty-icon" />
-          <p>Gallery is currently empty. Check back soon!</p>
-        </div>
+        <div className="photography__state"><Camera size={36} strokeWidth={1} /><p>New perspectives are on their way.<br />Check back soon for photographs.</p></div>
       ) : (
-        <motion.div
-          className="photography__gallery"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-        >
+        <div className="photography__gallery">
           {photos.map((photo) => (
-            <motion.div
-              key={photo.id}
-              className="photography__card"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              onClick={() => setSelectedPhoto(photo)}
-            >
+            <article key={photo.id} className="photography__card">
               <div className="photography__image-wrap">
-                <img
-                  src={photo.imageUrl}
-                  alt={photo.title}
-                  className="photography__image"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="photography__placeholder-fallback" style={{ display: 'none' }}>
-                  <Camera size={24} className="photography__placeholder-icon" />
-                  <span>Image Unavailable</span>
-                </div>
-                
-                {/* Hover Overlay */}
+                <button className="photography__image-open" onClick={() => setSelectedPhoto(photo)} aria-label={`View ${photo.title || 'photograph'} full screen`}>
+                  <img src={photo.imageUrl} alt={photo.title || 'Photograph by Nabin Shah'} className="photography__image" loading="lazy"
+                    onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.nextElementSibling.style.display = 'flex'; }} />
+                  <span className="photography__placeholder-fallback" style={{ display: 'none' }}><Camera size={24} />Image unavailable</span>
+                </button>
                 <div className="photography__overlay">
                   <div className="photography__meta">
-                    <span className="photography__location">
-                      <MapPin size={14} />
-                      {photo.title}
-                    </span>
+                    <span className="photography__location"><MapPin size={13} />{photo.title}</span>
                     <span className="photography__date">{photo.cameraSettings}</span>
                   </div>
                   <div className="photography__actions">
-                    <button 
-                      className="photography__action-btn" 
-                      onClick={(e) => handleDownload(photo, e)}
-                      title="Download full resolution"
-                    >
-                      <Download size={18} />
-                    </button>
-                    <button 
-                      className="photography__action-btn" 
-                      onClick={(e) => { e.stopPropagation(); setSelectedPhoto(photo); }}
-                      title="View full screen"
-                    >
-                      <Maximize2 size={18} />
-                    </button>
+                    <button className="photography__action-btn" onClick={() => handleDownload(photo)} aria-label={`Download ${photo.title || 'photograph'}`}><Download size={16} /></button>
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </article>
           ))}
-        </motion.div>
+        </div>
       )}
-
-      {/* Lightbox Modal */}
-      <AnimatePresence>
-        {selectedPhoto && (
-          <motion.div 
-            className="photography__modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedPhoto(null)}
-          >
-            <button className="photography__modal-close" onClick={() => setSelectedPhoto(null)}>
-              <X size={28} />
-            </button>
-            <motion.img 
-              src={selectedPhoto.imageUrl} 
-              alt={selectedPhoto.title}
-              className="photography__modal-img"
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              onClick={(e) => e.stopPropagation()} // Prevent click from closing modal
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+      <dialog ref={dialogRef} className="photography__modal" aria-label={selectedPhoto?.title || 'Photograph preview'} onClose={() => setSelectedPhoto(null)}
+        onClick={(e) => { if (e.target === e.currentTarget) dialogRef.current.close(); }}>
+        <button className="photography__modal-close" onClick={() => dialogRef.current.close()} aria-label="Close photograph"><X size={24} /></button>
+        {selectedPhoto && <>
+          <img src={selectedPhoto.imageUrl} alt={selectedPhoto.title || 'Photograph by Nabin Shah'} className="photography__modal-img" />
+          <p className="photography__modal-caption">{selectedPhoto.title}{selectedPhoto.cameraSettings && ` · ${selectedPhoto.cameraSettings}`}</p>
+        </>}
+      </dialog>
+    </section>
   );
 }
-
-export default PhotographyPage;

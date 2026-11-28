@@ -1,36 +1,38 @@
 import { motion } from 'framer-motion';
-import { Server, Terminal, Code, Database, Cpu, Layout } from 'lucide-react';
+import { Code2, BrainCircuit, Layout } from 'lucide-react';
 import './TechnicalSkills.css';
 
 const SKILL_CATEGORIES = [
   {
     id: 'backend',
-    title: 'Backend Architecture',
-    Icon: Server,
+    title: 'Software & Backend Engineering',
+    Icon: Code2,
     glowColor: 'blue',
-    description: 'Enterprise-grade microservices and robust persistence layers.',
+    description: 'Reliable application logic, clear APIs, and well-structured data.',
     skills: [
       'Java 17+',
       'Spring Boot 3',
       'RESTful APIs',
       'Hibernate / JPA',
       'Multithreading',
-      'Socket Programming'
+      'Socket Programming',
+      'PostgreSQL / MySQL',
+      'Docker & Linux'
     ]
   },
   {
-    id: 'devops',
-    title: 'Infrastructure & DevOps',
-    Icon: Terminal,
+    id: 'machine-learning',
+    title: 'AI & Machine Learning',
+    Icon: BrainCircuit,
     glowColor: 'green',
-    description: 'Bare-metal deployments, containerization, and IoT hardware interfacing.',
+    description: 'Learning systems through hands-on AI projects and master’s studies.',
     skills: [
-      'Linux Administration',
-      'Docker',
-      'PostgreSQL / MySQL',
-      'Cloudflare Tunnels',
-      'ESP32 Firmware (C/C++)',
-      'MQTT Protocol'
+      'Python',
+      'PyTorch',
+      'Reinforcement Learning',
+      'Actor-Critic Methods',
+      'CUDA-accelerated Training',
+      'AI Simulations'
     ]
   },
   {
@@ -38,7 +40,7 @@ const SKILL_CATEGORIES = [
     title: 'Frontend Engineering',
     Icon: Layout,
     glowColor: 'purple',
-    description: 'Cinematic, high-performance user interfaces and fluid micro-animations.',
+    description: 'Responsive applications that make complex functionality easy to use.',
     skills: [
       'React.js (v19)',
       'Vite',
@@ -79,11 +81,10 @@ function TechnicalSkills() {
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
       >
-        <span className="tech-skills__eyebrow">Expertise</span>
-        <h2 className="tech-skills__heading">Technical Arsenal</h2>
+        <span className="tech-skills__eyebrow">04 / HOW I BUILD</span>
+        <h2 className="tech-skills__heading">Software, with intelligence.</h2>
         <p className="tech-skills__subheading">
-          A comprehensive full-stack toolkit ranging from bare-metal Linux server administration
-          to pixel-perfect React frontend engineering.
+          Full-stack development at the core. Machine learning and AI as the next frontier.
         </p>
       </motion.div>
 

@@ -1,4 +1,6 @@
-import { Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Hero from './features/home/Hero';
@@ -8,13 +10,13 @@ import BentoGrid from './features/home/BentoGrid';
 import FeaturedProjects from './features/home/FeaturedProjects';
 import CertificateSection from './features/home/CertificateSection';
 import TechnicalSkills from './features/home/TechnicalSkills';
-import ContactForm from './features/contact/ContactForm';
 import ProjectsPage from './features/projects/ProjectsPage';
 import ContactPage from './features/contact/ContactPage';
 import PhotographyPage from './features/photography/PhotographyPage';
 import AdminLogin from './features/admin/AdminLogin';
 import AdminDashboard from './features/admin/AdminDashboard';
 import './App.css';
+import useTheme from './useTheme';
 
 /**
  * App — Master layout with react-router-dom routing.
@@ -30,11 +32,20 @@ import './App.css';
  * Persistent elements: Navbar (top), Footer (bottom).
  */
 function App() {
-  return (
-    <div className="app">
-      <Navbar />
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
+  const { theme, toggleTheme } = useTheme(isAdmin);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
 
-      <main className="app__main">
+  return (
+    <MotionConfig reducedMotion="user">
+    <div className={`app ${isAdmin ? 'app--admin' : 'app--public'}`} data-theme={isAdmin ? 'dark' : theme}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar theme={theme} onToggleTheme={toggleTheme} showThemeToggle={!isAdmin} />
+
+      <main className="app__main" id="main-content" tabIndex={-1}>
         <Routes>
           {/* Landing page — full cinematic overview */}
           <Route
@@ -42,18 +53,12 @@ function App() {
             element={
               <>
                 <Hero />
-                <hr className="divider app__divider" />
                 <TechStackTicker />
-                <hr className="divider app__divider" />
-                <ExperienceSection />
-                <hr className="divider app__divider" />
-                <BentoGrid />
-                <hr className="divider app__divider" />
                 <FeaturedProjects />
-                <hr className="divider app__divider" />
-                <CertificateSection />
-                <hr className="divider app__divider" />
+                <ExperienceSection />
+                <BentoGrid />
                 <TechnicalSkills />
+                <CertificateSection />
               </>
             }
           />
@@ -75,6 +80,7 @@ function App() {
 
       <Footer />
     </div>
+    </MotionConfig>
   );
 }
 

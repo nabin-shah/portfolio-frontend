@@ -18,10 +18,9 @@ const EXPERIENCES = [
     company: 'RF-Frontend GmbH (Kamp-Lintfort, Germany)',
     timeframe: 'Jan 2026 – Present',
     highlights: [
-      'Architecting and prototyping an automated drone detection system integrating real-time RF signal analysis with optical camera verification.',
-      'Engineered the hardware control layer using microcontrollers and motorized servo mechanics to dynamically direct antenna positioning.',
-      'Interfaced an Aaronia SPECTRAN V6 Plus real-time spectrum analyzer (sweeping up to 6 GHz) with a custom web control interface.',
       'Built a full-stack web application (HTML/CSS/JS, Python, currently refactoring backend to Java Spring Boot) for real-time telemetry tracking, live camera feeds, and automated optical alert captures upon drone detection.',
+      'Developed a custom web control interface for real-time spectrum analysis and optical camera verification.',
+      'Integrating real-time data processing and automated detection into an interactive monitoring application.',
     ],
   },
   {
@@ -45,9 +44,9 @@ const EXPERIENCES = [
     company: 'RF-Frontend GmbH (Kamp-Lintfort, Germany)',
     timeframe: 'Oct 2022 – Jan 2023',
     highlights: [
-      'Developed an ESP32-based IoT system for real-time environmental monitoring, optimizing C/C++ firmware for wireless sensor telemetry.',
       'Built a responsive web interface (HTML/CSS/JS) for live data visualization and remote device control.',
       'Implemented RESTful APIs and MQTT protocols for seamless sensor-to-cloud communication.',
+      'Developed C/C++ firmware for real-time environmental monitoring and wireless data transmission.',
     ],
   },
 ];
@@ -72,10 +71,10 @@ function ExperienceSection() {
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.6 }}
       >
-        <span className="experience__eyebrow">Career</span>
+        <span className="experience__eyebrow">02 / THE JOURNEY</span>
         <h2 className="experience__heading">
-          Engineering Experience
-          <span className="experience__heading-accent"> & Industry Application</span>
+          Learning by doing.
+          <span className="experience__heading-accent"></span>
         </h2>
       </motion.div>
 

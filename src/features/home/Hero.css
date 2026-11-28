@@ -1,359 +1,90 @@
-/* ═══════════════════════════════════════════════════════════════════
-   Hero — Apple-style cinematic product reveal
-   ═══════════════════════════════════════════════════════════════════ */
-
-.hero {
-  position: relative;
-  width: 100%;
-  min-height: calc(100vh - 4.5rem);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 4rem 1.5rem 5rem;
-}
-
-/* ── Ambient background glow orbs ──────────────────────────────── */
-
-.hero__glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  pointer-events: none;
-  will-change: transform;
-}
-
-.hero__glow-orb--blue {
-  width: 600px;
-  height: 600px;
-  top: -10%;
-  right: -5%;
-  background: radial-gradient(
-    circle,
-    rgba(41, 151, 255, 0.12) 0%,
-    transparent 70%
-  );
-}
-
-.hero__glow-orb--purple {
-  width: 500px;
-  height: 500px;
-  bottom: -15%;
-  left: -8%;
-  background: radial-gradient(
-    circle,
-    rgba(191, 90, 242, 0.1) 0%,
-    transparent 70%
-  );
-}
-
-/* ── Container: 2-column split ─────────────────────────────────── */
-
-.hero__container {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  width: 100%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
-}
-
-@media (max-width: 768px) {
-  .hero__container {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 3rem;
-  }
-}
-
-/* ── Left Column: Typography ───────────────────────────────────── */
-
-.hero__content {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-/* Eyebrow tag */
-.hero__eyebrow {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--accent-blue);
-  padding: 0.3rem 0.85rem;
-  border-radius: var(--radius-pill);
-  background: rgba(41, 151, 255, 0.08);
-  border: 1px solid rgba(41, 151, 255, 0.15);
-  width: fit-content;
-}
-
-@media (max-width: 768px) {
-  .hero__eyebrow {
-    align-self: center;
-  }
-}
-
-/* Headline */
-.hero__headline {
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  color: var(--text-primary);
-}
-
-.hero__headline-accent {
-  background: linear-gradient(
-    135deg,
-    var(--accent-blue) 0%,
-    var(--accent-purple) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Subtitle */
-.hero__subtitle {
-  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-  line-height: 1.7;
-  color: var(--text-secondary);
-  max-width: 480px;
-  font-weight: 400;
-}
-
-@media (max-width: 768px) {
-  .hero__subtitle {
-    max-width: 100%;
-  }
-}
-
-/* ── CTA Buttons ───────────────────────────────────────────────── */
-
-.hero__actions {
-  display: flex;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-}
-
-@media (max-width: 768px) {
-  .hero__actions {
-    justify-content: center;
-  }
-}
-
-.hero__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  transition: transform var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-normal) var(--ease-out),
-    filter var(--duration-fast) var(--ease-out);
-  white-space: nowrap;
-}
-
-/* Primary — glowing Apple Blue */
-.hero__btn--primary {
-  color: #ffffff;
-  background: var(--accent-blue);
-  box-shadow: 0 0 24px rgba(41, 151, 255, 0.2),
-    0 4px 16px rgba(41, 151, 255, 0.15);
-}
-
-.hero__btn--primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 40px rgba(41, 151, 255, 0.35),
-    0 8px 32px rgba(41, 151, 255, 0.2);
-  filter: brightness(1.1);
-}
-
-.hero__btn--primary:active {
-  transform: translateY(0);
-  filter: brightness(0.95);
-}
-
-/* Secondary — glassmorphic */
-.hero__btn--secondary {
-  color: var(--text-secondary);
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-}
-
-.hero__btn--secondary:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.14);
-  transform: translateY(-1px);
-}
-
-/* ── Photography Teaser ────────────────────────────────────────── */
-
-.hero__photography-teaser {
-  margin-top: 1rem;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-.hero__photography-link {
-  color: var(--accent-blue);
-  text-decoration: none;
-  font-weight: 500;
-  transition: filter var(--duration-fast) var(--ease-out);
-}
-
-.hero__photography-link:hover {
-  filter: brightness(1.2);
-  text-decoration: underline;
-}
-
-/* ── Right Column: Avatar Product Showcase ─────────────────────── */
-
+.hero { max-width: var(--layout-width); margin: auto; padding: 26px var(--layout-gutter) 0; }
+.hero__topline, .hero__bottomline { display: flex; justify-content: space-between; align-items: center; color: var(--text-secondary); font-size: 11px; }
+.hero__topline > span, .hero__bottomline a { display: flex; gap: 8px; align-items: center; }
+.status-dot { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: var(--accent-blue); box-shadow: 0 0 0 4px var(--accent-border); }
+.hero__container { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(30px, 4vw, 80px); align-items: center; padding: 42px 0 48px; }
+.hero__content { min-width: 0; }
+.hero__eyebrow { font-size: 11px; letter-spacing: 2px; }
+.hero__headline { font-size: clamp(44px, 5.4vw, 92px); line-height: 1.1; letter-spacing: -.055em; font-weight: 550; margin: 20px 0 24px; }
+.hero__headline em { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; color: var(--accent-blue); letter-spacing: -.05em; }
+.hero__role { font-size: 16px; line-height: 1.7; font-weight: 600; max-width: 600px; }
+.hero__role > span { color: var(--text-tertiary); }
+.hero__subtitle { font-size: 15px; color: var(--text-secondary); line-height: 1.85; max-width: 56ch; margin-top: 14px; }
+.hero__study { display: flex; align-items: center; gap: 12px; max-width: 530px; margin-top: 22px; padding: 15px 0; border-block: 1px solid var(--glass-border); }
+.hero__study > svg { flex-shrink: 0; color: var(--accent-blue); }
+.hero__study > svg:last-child { margin-left: auto; }
+.hero__study > span { font-size: 10px; color: var(--text-tertiary); }
+.hero__study > span > span { display: block; margin-top: 4px; color: var(--text-primary); font-size: 12px; line-height: 1.7; }
+.hero__study:hover > span > span { color: var(--accent-blue); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 30px; margin-top: 30px; }
+.hero__contact { display: inline-flex; align-items: center; gap: 12px; padding: 12px 0; font-size: 12px; border-bottom: 1px solid var(--glass-border); }
+.hero__contact:hover { color: var(--accent-blue); }
+.hero__note { display: flex; align-items: center; gap: 8px; margin-top: 34px; font-size: 10px; color: var(--text-tertiary); }
 .hero__visual {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (max-width: 768px) {
-  .hero__visual {
-    order: -1; /* move portrait above text on mobile */
-  }
-}
-
-/* Radial glow behind the portrait — the "spotlight" */
-.hero__avatar-glow {
-  position: absolute;
-  width: 110%;
-  height: 110%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(41, 151, 255, 0.2) 0%,
-    rgba(191, 90, 242, 0.15) 30%,
-    rgba(191, 90, 242, 0.05) 55%,
-    transparent 75%
-  );
-  filter: blur(40px);
-  pointer-events: none;
-}
-
-/* Glassmorphic border frame around the portrait */
-.hero__avatar-frame {
-  position: relative;
-  width: clamp(260px, 28vw, 380px);
-  height: clamp(320px, 36vw, 480px);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5),
-    0 0 0 0.5px rgba(255, 255, 255, 0.05) inset;
-}
-
-/* The actual portrait image */
-.hero__avatar-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-  /* Subtle contrast enhancement to match dark theme */
-  filter: contrast(1.05) brightness(0.95);
+  max-width: 560px;
+  height: clamp(450px, 40vw, 600px);
+  justify-self: center;
+  isolation: isolate;
 }
-
-/* Reflection overlay on the glass frame */
-.hero__avatar-frame::after {
-  content: '';
+.hero__visual::before { content: ''; position: absolute; inset: 50px 0 60px; background: radial-gradient(ellipse, #d5d0c430, transparent 68%); pointer-events: none; z-index: -1; }
+.hero__visual-label { position: absolute; top: 3px; left: 10px; font: 9px 'Courier New', monospace; letter-spacing: 2px; color: var(--text-tertiary); }
+.hero__portrait {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    transparent 40%
-  );
-  pointer-events: none;
+  inset: 22px -5px 58px -5px;
+  mix-blend-mode: var(--portrait-blend);
 }
-
-/* ── Floating Tech Badge ───────────────────────────────────────── */
-
-.hero__tech-badge-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none; /* so they don't block clicks */
+.hero__portrait-img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+  filter: var(--portrait-filter);
+  transition: filter .7s ease;
 }
-
-@media (max-width: 768px) {
-  .hero__tech-badge-container {
-    display: none; /* Hide on mobile so badges don't overflow the screen */
-  }
+.hero__hello { position: absolute; left: -8px; bottom: 64px; font: italic 100px/.9 Georgia, serif; letter-spacing: -7px; color: var(--accent-blue); pointer-events: none; transform: rotate(-8deg); }
+.hero__portrait-caption { position: absolute; right: 8px; bottom: 92px; color: var(--text-secondary); font: 10px 'Courier New', monospace; letter-spacing: .3px; }
+.hero__photo-link { position: absolute; bottom: 0; right: 0; left: 54px; display: flex; align-items: center; gap: 14px; padding: 14px 20px 14px 14px; border-radius: 40px; background: var(--portrait-link-bg); color: var(--portrait-link-text); border: 1px solid var(--accent-border); transition: background .25s, box-shadow .25s; }
+.hero__camera { display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 50%; background: var(--bg-primary); }
+.hero__photo-link > span:nth-child(2) { font-size: 12px; font-weight: 600; }
+.hero__photo-link small { display: block; font-size: 10px; color: var(--portrait-link-muted); font-weight: 400; margin-top: 3px; }
+.hero__photo-arrow { margin-left: auto; transition: transform .25s; flex-shrink: 0; }
+.hero__photo-link:is(:hover, :focus-visible) { background: var(--portrait-link-hover); box-shadow: 0 8px 24px #2930220a; }
+.hero__photo-link:is(:hover, :focus-visible) .hero__photo-arrow { transform: translate(3px, -3px); }
+.hero__visual:focus-within .hero__portrait-img { filter: var(--portrait-hover-filter); }
+.hero__bottomline { border-top: 1px solid var(--glass-border); padding: 19px 0; font-size: 10px; }
+.hero__bottomline > span { font-family: monospace; letter-spacing: 1.5px; font-size: 9px; }
+@media (hover: hover) and (pointer: fine) { .hero__visual:hover .hero__portrait-img { filter: var(--portrait-hover-filter); } }
+@media (max-width: 1000px) {
+  .hero__container { gap: 25px; grid-template-columns: 1.3fr 1fr; }
+  .hero__headline { font-size: 44px; }
+  .hero__visual { height: 450px; }
+  .hero__photo-link { left: 0; gap: 10px; padding-right: 15px; }
+  .hero__portrait-caption { bottom: 84px; font-size: 8px; }
+  .hero__hello { font-size: 86px; bottom: 80px; }
 }
-
-.hero__tech-badge {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 1rem 0.5rem 0.5rem;
-  border-radius: 999px; /* Force perfect pill shape */
-  background: rgba(10, 10, 10, 0.65);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-  z-index: 10;
+@media (min-width: 1800px) {
+  .hero__visual { max-width: 650px; height: 650px; }
+  .hero__container { padding-block: 44px 54px; }
+  .hero__subtitle { font-size: 17px; }
+  .hero__role { font-size: 19px; }
+  .hero__study { max-width: 600px; }
 }
-
-.hero__tech-icon-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+@media (max-width: 720px) {
+  .hero { padding: 24px 22px 0; }
+  .hero__topline { font-size: 9px; gap: 12px; }
+  .hero__container { grid-template-columns: 1fr; padding: 46px 0 34px; gap: 40px; }
+  .hero__headline { font-size: clamp(34px, 7.8vw, 54px); }
+  .hero__visual { width: min(100%, 390px); height: 440px; justify-self: center; }
+  .hero__portrait { inset-inline: 0; }
+  .hero__hello { left: 0; font-size: 90px; }
+  .hero__portrait-caption { right: 0; font-size: 9px; }
+  .hero__visual-label { left: 0; }
+  .hero__photo-link { left: 22px; right: 0; }
+  .hero__bottomline > span { font-size: 7px; letter-spacing: .5px; }
+  .hero__role { font-size: 14px; }
 }
-
-.hero__tech-name {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-
-/* Dynamic color variants */
-.hero__tech-badge--blue .hero__tech-icon-wrap { 
-  color: var(--accent-blue); 
-  background: rgba(41, 151, 255, 0.15); 
-  box-shadow: 0 0 12px rgba(41, 151, 255, 0.3);
-}
-.hero__tech-badge--green .hero__tech-icon-wrap { 
-  color: var(--accent-green); 
-  background: rgba(48, 209, 88, 0.15); 
-  box-shadow: 0 0 12px rgba(48, 209, 88, 0.3);
-}
-.hero__tech-badge--purple .hero__tech-icon-wrap { 
-  color: var(--accent-purple); 
-  background: rgba(191, 90, 242, 0.15); 
-  box-shadow: 0 0 12px rgba(191, 90, 242, 0.3);
+@media (max-width: 360px) {
+  .hero__visual { height: 410px; }
+  .hero__hello { font-size: 80px; }
+  .hero__photo-link { left: 0; }
+  .hero__portrait-caption { font-size: 8px; }
 }

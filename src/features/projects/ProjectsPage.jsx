@@ -46,7 +46,7 @@ function ProjectsPage() {
   /* Filter projects by tech stack tags (case-insensitive) */
   const filtered = useMemo(() => {
     if (!query.trim()) return projects;
-    const q = query.toLowerCase();
+    const q = query.trim().toLowerCase();
     return projects.filter((p) => {
       const stack = Array.isArray(p.techStack) ? p.techStack.join(',') : (p.techStack || '');
       return (
@@ -65,10 +65,11 @@ function ProjectsPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <h1 className="projects-page__title">Engineering Archive</h1>
+        <p className="eyebrow">THE PROJECT ARCHIVE</p>
+        <h1 className="projects-page__title">A few things I’ve built.</h1>
         <p className="projects-page__subtitle">
-          The complete catalogue of projects spanning backend systems,
-          AI simulations, IoT firmware, and frontend applications.
+          Full-stack applications, backend systems, and experiments in AI and machine learning.
+          Explore the code, the decisions, and the ideas behind my work.
         </p>
       </motion.div>
 
@@ -95,7 +96,7 @@ function ProjectsPage() {
           )}
         </div>
         {query && (
-          <p className="projects-page__result-count">
+          <p className="projects-page__result-count" role="status">
             {filtered.length} project{filtered.length !== 1 ? 's' : ''} found
           </p>
         )}

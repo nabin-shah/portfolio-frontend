@@ -1,0 +1,13 @@
+# Dependencies are installed fresh inside the Linux build container.
+# A node_modules copied from Windows/macOS contains platform-specific native
+# binaries (rolldown, lightningcss, oxlint) that break the Linux build.
+node_modules
+dist
+
+# Not needed in the image
+.git
+.gitignore
+tests
+*.md
+.env
+.env.*

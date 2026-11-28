@@ -1,74 +1,8 @@
-/* ═══════════════════════════════════════════════════════════════════
-   TechStackTicker — Infinite scrolling marquee
-   ═══════════════════════════════════════════════════════════════════ */
-
-.ticker {
-  position: relative;
-  width: 100%;
-  max-width: 1100px;
-  margin: 0 auto;
-  overflow: hidden;
-  padding: 1.5rem 0;
-  display: flex;
-  align-items: center;
-}
-
-/* ── Edge Fades ────────────────────────────────────────────────── */
-
-.ticker__fade {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 120px;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.ticker__fade--left {
-  left: 0;
-  background: linear-gradient(to right, var(--bg-primary) 0%, transparent 100%);
-}
-
-.ticker__fade--right {
-  right: 0;
-  background: linear-gradient(to left, var(--bg-primary) 0%, transparent 100%);
-}
-
-/* ── Scrolling Track ───────────────────────────────────────────── */
-
-.ticker__track {
-  display: flex;
-  gap: 1.5rem;
-  white-space: nowrap;
-  padding-left: 1.5rem; /* Give some initial padding */
-}
-
-/* ── Glowing Badges ────────────────────────────────────────────── */
-
-.ticker__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem 1.4rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    background var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out);
-  cursor: default;
-}
-
-.ticker__badge:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(41, 151, 255, 0.3);
-  box-shadow: 0 4px 16px rgba(41, 151, 255, 0.15),
-    0 0 0 1px rgba(41, 151, 255, 0.1) inset;
-}
+.ticker { background: var(--bg-surface); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+.ticker__inner { max-width: var(--layout-width); padding: 25px var(--layout-gutter); margin: auto; display: flex; gap: 48px; align-items: center; }
+.ticker__label { font-family: monospace; font-size: 9px; letter-spacing: 1.2px; color: var(--text-tertiary); flex-shrink: 0; }
+.ticker__list { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; width: 100%; list-style: none; }
+.ticker__list li { display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: -.3px; font-weight: 550; color: var(--text-secondary); }
+.ticker__list li > span { font-size: 19px; color: var(--accent-blue); }
+@media (max-width: 900px) { .ticker__inner { flex-direction: column; gap: 18px; align-items: flex-start; padding: 25px 22px; } }
+@media (max-width: 480px) { .ticker__list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 8px; } .ticker__list li { font-size: 11px; gap: 6px; } }

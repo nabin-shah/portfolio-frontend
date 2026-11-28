@@ -284,3 +284,144 @@
 .admin-dash__delete-btn:hover svg {
   color: #ff453a;
 }
+
+/* ── Modal ─────────────────────────────────────────────────────── */
+
+.admin-dash__modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.admin-dash__modal {
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+}
+
+.admin-dash__modal h3 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.admin-dash__form-group {
+  margin-bottom: 1.5rem;
+}
+
+.admin-dash__form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.admin-dash__form-group input,
+.admin-dash__form-group textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.admin-dash__form-group input:focus,
+.admin-dash__form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.admin-dash__form-group input:disabled {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-tertiary);
+  cursor: not-allowed;
+}
+
+.admin-dash__modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.admin-dash__modal-actions button {
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.admin-dash__modal-actions button[type="button"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+}
+
+.admin-dash__modal-actions button[type="button"]:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.admin-dash__modal-actions button[type="submit"] {
+  background: var(--accent-blue);
+  border: 1px solid rgba(41, 151, 255, 0.5);
+  color: #fff;
+}
+
+.admin-dash__modal-actions button[type="submit"]:hover {
+  box-shadow: 0 4px 14px rgba(41, 151, 255, 0.3);
+}
+
+.admin-dash__modal-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-dash__reply-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+}
+
+.admin-dash__reply-btn:hover {
+  background: rgba(41, 151, 255, 0.1);
+  border-color: rgba(41, 151, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.admin-dash__reply-btn svg {
+  color: var(--text-tertiary);
+  width: 16px;
+  height: 16px;
+  transition: color var(--duration-fast) ease;
+}
+
+.admin-dash__reply-btn:hover svg {
+  color: var(--accent-blue);
+}

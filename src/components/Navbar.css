@@ -1,97 +1,19 @@
-/* ───────────────────────────────────────────────
-   Navbar — Floating glassmorphic pill
-   Apple MacBook Pro product page inspired
-   ─────────────────────────────────────────────── */
-
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  display: flex;
-  justify-content: center;
-  padding: 1rem 1rem 0;
-  pointer-events: none; /* let clicks pass through the padding area */
-}
-
-/* The pill container */
-.navbar__pill {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.35rem;
-  border-radius: var(--radius-pill);
-  background: rgba(28, 28, 30, 0.72);
-  backdrop-filter: blur(20px) saturate(1.6);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5),
-    0 0 0 0.5px rgba(255, 255, 255, 0.04) inset;
-  pointer-events: auto; /* re-enable clicks on the pill itself */
-}
-
-/* Individual nav link */
-.navbar__link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.55rem 1.1rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--text-tertiary);
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-out);
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.navbar__link:hover {
-  color: var(--text-primary);
-}
-
-/* Active state — text brightens */
-.navbar__link--active {
-  color: var(--text-primary);
-}
-
-/* Spring-animated active background pill (layoutId) */
-.navbar__active-indicator {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: rgba(255, 255, 255, 0.08);
-  z-index: -1;
-}
-
-/* Icon */
-.navbar__icon {
-  flex-shrink: 0;
-  opacity: 0.7;
-  transition: opacity var(--duration-fast) var(--ease-out);
-}
-
-.navbar__link:hover .navbar__icon,
-.navbar__link--active .navbar__icon {
-  opacity: 1;
-}
-
-/* Label */
-.navbar__label {
-  transition: opacity var(--duration-fast) var(--ease-out);
-}
-
-/* ── Responsive: collapse labels on small screens ───────────── */
-
-@media (max-width: 480px) {
-  .navbar__label {
-    display: none;
-  }
-
-  .navbar__link {
-    padding: 0.6rem 0.8rem;
-  }
-}
+.navbar { position: sticky; top: 0; z-index: 100; background: var(--bg-primary); border-bottom: 1px solid var(--glass-border); }
+.navbar__inner { max-width: var(--layout-width); min-height: 88px; padding: 0 var(--layout-gutter); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.navbar__brand { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; flex-shrink: 0; }
+.navbar__monogram { font-size: 36px; font-weight: 800; letter-spacing: -3px; line-height: 1; }
+.navbar__monogram > span { color: var(--accent-blue); }
+.navbar__tagline { font-size: 9px; letter-spacing: .4px; color: var(--text-secondary); line-height: 1.4; }
+.navbar__actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.navbar__theme-toggle { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--glass-border); border-radius: 50%; color: var(--text-primary); background: var(--bg-surface); cursor: pointer; transition: border-color .25s, background .25s; }
+.navbar__theme-toggle:hover { border-color: var(--accent-blue); background: var(--bg-elevated); }
+.navbar__theme-icon { position: absolute; opacity: 0; transform: rotate(-70deg) scale(.5); transition: transform .3s, opacity .2s; }
+.navbar__theme-icon--visible { opacity: 1; transform: rotate(0) scale(1); }
+.navbar__links { display: flex; gap: 32px; align-items: center; }
+.navbar__link { position: relative; color: var(--text-secondary); padding: 14px 0; font-size: 12px; font-weight: 500; }
+.navbar__link::after { content: ''; position: absolute; left: 0; right: 0; bottom: 7px; height: 2px; background: var(--accent-blue); transform: scaleX(0); transition: transform .2s; }
+.navbar__link:hover, .navbar__link--active { color: var(--text-primary); }
+.navbar__link--active::after { transform: scaleX(1); }
+.navbar__cta { border: 1px solid var(--text-primary); border-radius: 6px; padding: 10px 16px; display: inline-flex; align-items: center; gap: 20px; font-size: 12px; transition: background .2s, color .2s; }
+.navbar__cta:hover { background: var(--text-primary); color: var(--bg-primary); }
+@media (max-width: 720px) { .navbar__inner { min-height: 76px; padding: 12px 22px; flex-wrap: wrap; gap: 8px; } .navbar__links { order: 3; width: 100%; justify-content: space-between; gap: 12px; } .navbar__link { padding: 10px 0; } .navbar__cta { padding: 8px 12px; } }
