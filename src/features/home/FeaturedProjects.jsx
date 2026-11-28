@@ -7,7 +7,7 @@ import { getProjects } from '../../services/api';
 import './FeaturedProjects.css';
 
 /**
- * FeaturedProjects — Landing page preview of top 2 projects.
+ * FeaturedProjects — Landing page preview of the top 3 projects.
  *
  * Large cinematic display cards with scroll-triggered animation,
  * plus a CTA button routing to the full /projects archive.
@@ -38,9 +38,13 @@ function FeaturedProjects() {
       try {
         const data = await getProjects();
         if (!cancelled) {
-          // Pair the first project with an AI/ML example when one is available.
-          const mlProject = data.find((project) => project.id !== data[0]?.id && isMachineLearning(project));
-          setProjects([data[0], mlProject || data[1]].filter(Boolean));
+          // First project, an AI/ML example, then the next project with a live demo (3 in total).
+          const picked = [data[0]].filter(Boolean);
+          const mlProject = data.find((project) => !picked.includes(project) && isMachineLearning(project));
+          if (mlProject) picked.push(mlProject);
+          const rest = data.filter((project) => !picked.includes(project));
+          const ordered = [...rest.filter((project) => project.liveDemoUrl), ...rest.filter((project) => !project.liveDemoUrl)];
+          setProjects([...picked, ...ordered].slice(0, 3));
         }
       } catch {
         /* fallback already handled in api.js */

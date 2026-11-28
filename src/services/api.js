@@ -37,7 +37,7 @@ const SEED_PROJECTS = [
       'Architected persistent player score tracking and user authentication backed by a relational database via JDBC.'
     ],
     techStack: 'Java, Multithreading, Socket Programming, JDBC, OOP',
-    githubUrl: 'https://github.com',
+    githubUrl: null, // no public repository yet: the Source Code button is hidden
     liveDemoUrl: null,
   },
   {
@@ -73,7 +73,7 @@ const SEED_PROJECTS = [
       'Integrated RESTful APIs and MQTT protocols for reliable, low-latency sensor-to-cloud data transmission.'
     ],
     techStack: 'C/C++, RESTful APIs, HTML/CSS/JS, MQTT, Embedded Systems',
-    githubUrl: 'https://github.com',
+    githubUrl: null, // no public repository yet: the Source Code button is hidden
     liveDemoUrl: null,
   },
   {

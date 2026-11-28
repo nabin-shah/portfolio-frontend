@@ -27,6 +27,8 @@
   --art-primary-bg: #e8ebdf;
   --art-secondary-bg: #eee8dd;
   --art-secondary-color: #8b7049;
+  --art-tertiary-bg: #e3e9ec;
+  --art-tertiary-color: #4d6878;
   --art-grid: #596d3d0a;
   --art-tile: #ffffff50;
   --tag-text: #5c6254;
@@ -69,6 +71,8 @@
   --art-primary-bg: #252525;
   --art-secondary-bg: #292624;
   --art-secondary-color: #ccb89d;
+  --art-tertiary-bg: #222628;
+  --art-tertiary-color: #a9bccb;
   --art-grid: #ffffff0b;
   --art-tile: #14141455;
   --tag-text: #c4c1b9;

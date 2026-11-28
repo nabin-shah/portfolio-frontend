@@ -1,9 +1,15 @@
-.featured__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.featured__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+/* Medium screens: two columns, a third card spans the full row underneath. */
+@media (max-width: 1100px) {
+  .featured__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .featured__card:nth-child(3):last-child { grid-column: 1 / -1; }
+}
 .featured__card { display: flex; flex-direction: column; gap: 19px; min-width: 0; border: 1px solid var(--glass-border); border-radius: 8px; padding: 28px; background: var(--surface-card); position: relative; overflow: hidden; transition: border-color .2s, box-shadow .2s; }
 .featured__card:hover { border-color: var(--border-hover); box-shadow: 0 12px 30px #27331b08; }
 .featured__card-accent { height: 150px; margin: -28px -28px 5px; background: var(--art-primary-bg); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 20px; color: var(--accent-blue); }
 .featured__card-accent::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--art-grid) 1px, transparent 1px), linear-gradient(90deg, var(--art-grid) 1px, transparent 1px); background-size: 22px 22px; }
 .featured__card:nth-child(2) .featured__card-accent { background-color: var(--art-secondary-bg); color: var(--art-secondary-color); }
+.featured__card:nth-child(3) .featured__card-accent { background-color: var(--art-tertiary-bg); color: var(--art-tertiary-color); }
 .featured__illustration { position: relative; display: flex; align-items: center; gap: 20px; }
 .featured__illustration > span { width: 64px; height: 64px; border: 1px solid currentColor; border-radius: 9px; display: grid; place-items: center; background: var(--art-tile); }
 .featured__illustration > i { width: 30px; border-top: 1px dashed currentColor; }
