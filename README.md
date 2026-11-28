@@ -1,6 +1,6 @@
 # Portfolio Frontend
 
-The website for my personal portfolio: projects, experience, a photography gallery, a contact form, and a private admin dashboard.
+The website for my personal portfolio: projects, experience, a photography gallery and a contact form.
 
 **🌐 Live site: [shahji.tech](https://shahji.tech)**, built by me and self-hosted on my own Linux home server.
 
@@ -21,14 +21,10 @@ Built with **React 19 · Vite 8 · React Router · Framer Motion**, backed by a 
 **Public site**
 - **Home**: hero introduction, tech stack ticker, featured projects, experience timeline, technical skills and certificates
 - **Projects**: every project with its tech stack, GitHub and live demo links, plus a filter by technology; projects with a live URL get an embedded live preview
-- **Photography**: gallery of photos uploaded through the admin dashboard, with a full-size viewer
+- **Photography**: gallery of my photos, served by the backend, with a full-size viewer
 - **Contact**: validated form that sends messages to the backend (the sender receives a confirmation email)
 - **Light and dark themes**: light by default; the toggle in the navbar switches theme and remembers the choice
 - **Accessible and responsive**: skip-to-content link, keyboard-friendly dialogs, `prefers-reduced-motion` support, and layouts that adapt from desktop to phone
-
-**Admin dashboard** (`/admin`, JWT login)
-- Read, reply to and delete contact messages
-- Upload photos with title and camera settings (with progress bar), and delete them
 
 **Resilience**
 - If the API is unreachable or has no projects, the projects section falls back to built-in project data, so the page is never empty
@@ -71,11 +67,8 @@ All HTTP calls live in one module, [`src/services/api.js`](src/services/api.js).
 | `getProjects()` | `GET /api/projects`, mapping the backend's `description` to bullet points and `liveUrl` to the demo link |
 | `getPhotos()` | `GET /api/photos` |
 | `sendContactMessage()` | `POST /api/contact` |
-| `publicLogin()` | `POST /api/auth/login`, storing the JWT in `localStorage` |
-| `getAdminMessages()`, `deleteAdminMessage()`, `replyToAdminMessage()` | `/api/admin/messages/...` with `Authorization: Bearer <token>` |
-| `uploadPhoto()`, `deletePhoto()` | `/api/admin/photos/...` (upload uses `XMLHttpRequest` for progress events) |
 
-The tests in [`tests/api.test.js`](tests/api.test.js) lock these contracts against the Spring controllers: field names, status codes, JWT headers and multipart uploads.
+The tests in [`tests/api.test.js`](tests/api.test.js) lock these contracts against the Spring controllers: field names, status codes and error handling.
 
 ## Deployment
 
@@ -104,8 +97,7 @@ src/
 │   ├── home/          Hero, tech ticker, featured projects, experience, skills, certificates
 │   ├── projects/      Projects page and cards
 │   ├── photography/   Gallery and photo viewer
-│   ├── contact/       Contact page and form
-│   └── admin/         Login, dashboard, messages and photo management
+│   └── contact/       Contact page and form
 ├── services/api.js    Every backend call in one place
 ├── useTheme.js        Light/dark theme with a saved preference
 ├── App.jsx            Routes and layout
