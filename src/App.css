@@ -2,7 +2,7 @@
 .app { --layout-width: 2400px; --layout-gutter: clamp(22px, 4vw, 96px); min-height: 100vh; display: flex; flex-direction: column; }
 .app__main { flex: 1; min-width: 0; }
 .app--public {
-  --bg-primary: #f7f6f0;
+  --bg-primary: #ffffff;
   --bg-elevated: #fffef9;
   --bg-surface: #eeede5;
   --glass-bg: #ffffff50;

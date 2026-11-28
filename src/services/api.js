@@ -44,7 +44,7 @@ const SEED_PROJECTS = [
     id: 3,
     title: 'Predator vs. Predator AI Tournament Simulation',
     bulletPoints: [
-      'Built and trained autonomous predator AI teams using Asynchronous Advantage Actor-Critic (A2C) reinforcement learning.',
+      'Built and trained autonomous predator AI teams using Asynchronous Advantage Actor-Critic (A3C) reinforcement learning.',
       'Modeled complex survival mechanics and competitive behaviors inside a dynamic 100x100 simulation arena.',
       'Accelerated parallel training sessions and performance analysis utilizing PyTorch and NVIDIA CUDA GPU processing.'
     ],
