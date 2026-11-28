@@ -1,7 +1,9 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 
 const STORAGE_KEY = 'portfolio-theme';
-const DARK_QUERY = '(prefers-color-scheme: dark)';
+// Every first-time visitor sees the light theme, regardless of their OS setting.
+// The navbar toggle switches to dark, and that choice is remembered in localStorage.
+const DEFAULT_THEME = 'light';
 
 function storedTheme() {
   try {
@@ -13,13 +15,11 @@ function storedTheme() {
 }
 
 export function preferredTheme() {
-  return storedTheme() || (window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light');
+  return storedTheme() || DEFAULT_THEME;
 }
 
 export default function useTheme(isAdmin) {
   const [theme, setTheme] = useState(preferredTheme);
-  // An explicit choice also survives route changes when browser storage is blocked.
-  const [hasPreference, setHasPreference] = useState(() => !!storedTheme());
 
   useLayoutEffect(() => {
     const pageTheme = isAdmin ? 'dark' : theme;
@@ -29,29 +29,18 @@ export default function useTheme(isAdmin) {
     );
   }, [theme, isAdmin]);
 
+  // Keep other open tabs in sync when the theme is toggled in one of them.
   useEffect(() => {
-    const media = window.matchMedia(DARK_QUERY);
-    const handleSystemChange = () => {
-      if (!hasPreference) setTheme(media.matches ? 'dark' : 'light');
-    };
     const handleStorageChange = (event) => {
-      if (event.key === STORAGE_KEY || event.key === null) {
-        setHasPreference(!!storedTheme());
-        setTheme(preferredTheme());
-      }
+      if (event.key === STORAGE_KEY || event.key === null) setTheme(preferredTheme());
     };
-    media.addEventListener('change', handleSystemChange);
     window.addEventListener('storage', handleStorageChange);
-    return () => {
-      media.removeEventListener('change', handleSystemChange);
-      window.removeEventListener('storage', handleStorageChange);
-    };
-  }, [hasPreference]);
+    return () => window.removeEventListener('storage', handleStorageChange);
+  }, []);
 
   function toggleTheme() {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(nextTheme);
-    setHasPreference(true);
     try {
       localStorage.setItem(STORAGE_KEY, nextTheme);
     } catch {
